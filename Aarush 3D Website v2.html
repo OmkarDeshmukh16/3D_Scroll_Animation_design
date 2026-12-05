@@ -1,0 +1,2312 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aarush Enterprises — Levelling Feet, Leveling Pads &amp; Anchor Studs, Pune</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070a0f;
+      --accent: #ff7a1a;
+      --accent-soft: #ff9d4d;
+      --text: #f5f7fa;
+      --muted: #b6c0cf;
+      --glass: rgba(11, 16, 24, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-highlight: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* Canvases & Atmospheric Vignette */
+    #bg {
+      background: var(--bg);
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+    }
+
+    #c {
+      cursor: grab;
+      pointer-events: auto;
+    }
+
+    body.dragging #c {
+      cursor: grabbing;
+    }
+
+    #shade {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(5, 7, 12, 0.88) 0%, rgba(5, 7, 12, 0.52) 38%, transparent 66%);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
+    }
+
+    #bar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 3px;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent), #ffb36b);
+      box-shadow: 0 0 14px rgba(255, 122, 26, 0.75);
+      z-index: 10;
+      transition: width 0.08s linear;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 5vw;
+      pointer-events: none;
+    }
+
+    header>* {
+      pointer-events: auto;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    b.logo {
+      font-family: 'Archivo Black', Impact, sans-serif;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+      font-weight: 400;
+    }
+
+    b.logo i {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 99px;
+      background: rgba(12, 17, 26, 0.62);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .hud-pill strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .orbit-hint {
+      cursor: pointer;
+      transition: border-color 0.25s, color 0.25s, background 0.25s;
+    }
+
+    .orbit-hint:hover {
+      border-color: rgba(255, 122, 26, 0.55);
+      color: var(--text);
+    }
+
+    .orbit-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .orbit-hint.moved .orbit-dot {
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #ff882e, #ff6a00);
+      color: #0b0f15;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 11px 20px;
+      border-radius: 99px;
+      font-size: 13.5px;
+      letter-spacing: 0.01em;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 24px rgba(255, 122, 26, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s, filter 0.25s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(255, 122, 26, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      filter: brightness(1.06);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      filter: none;
+    }
+
+    /* Sections */
+    section {
+      position: relative;
+      z-index: 3;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 6vw;
+      pointer-events: none;
+    }
+
+    .t {
+      max-width: 470px;
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.65);
+      pointer-events: auto;
+    }
+
+    .on .t {
+      opacity: 1;
+      transform: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: rgba(255, 122, 26, 0.12);
+      border: 1px solid rgba(255, 122, 26, 0.32);
+      backdrop-filter: blur(8px);
+      margin-bottom: 16px;
+    }
+
+    .eyebrow .pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(255, 122, 26, 0.7);
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(255, 122, 26, 0.65);
+      }
+
+      70% {
+        box-shadow: 0 0 0 7px rgba(255, 122, 26, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(255, 122, 26, 0);
+      }
+    }
+
+    small {
+      color: var(--accent-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2 {
+      font-family: 'Archivo Black', Impact, sans-serif;
+      font-weight: 400;
+      line-height: 1.03;
+      letter-spacing: -0.015em;
+      margin: 0 0 18px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 5.8vw, 84px);
+    }
+
+    h2 {
+      font-size: clamp(32px, 4.2vw, 56px);
+    }
+
+    h1 i,
+    h2 i {
+      font-style: normal;
+      background: linear-gradient(135deg, #ff9e44 0%, #ff6a00 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.68;
+      margin-bottom: 24px;
+      user-select: text;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Spec Bento Grid */
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .spec {
+      position: relative;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: rgba(14, 20, 30, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(14px);
+      transition: transform 0.25s, border-color 0.25s, background 0.25s;
+      overflow: hidden;
+    }
+
+    .spec::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 14px;
+      right: 14px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 122, 26, 0.55), transparent);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .spec:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 122, 26, 0.42);
+      background: rgba(20, 28, 42, 0.72);
+    }
+
+    .spec:hover::before {
+      opacity: 1;
+    }
+
+    .spec-k {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8b98ab;
+      margin-bottom: 5px;
+    }
+
+    .spec-v {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .spec.highlight .spec-v {
+      color: #ffa04d;
+    }
+
+    /* Quote Card */
+    .quote-card {
+      padding: 26px;
+      border-radius: 22px;
+      background: rgba(11, 16, 25, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+    }
+
+    .addr-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #d6deea;
+      font-size: 13.5px;
+      margin-bottom: 18px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .trust-row span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    /* 3D Projected Exploded-View Callout Pins */
+    #pins {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .pin {
+      position: fixed;
+      left: 0;
+      top: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transform: translate3d(-999px, -999px, 0);
+      will-change: transform, opacity;
+    }
+
+    .pin-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #fff;
+      box-shadow: 0 0 12px rgba(255, 122, 26, 0.9);
+      flex-shrink: 0;
+    }
+
+    .pin-line {
+      width: 22px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 122, 26, 0.9), rgba(255, 255, 255, 0.35));
+      flex-shrink: 0;
+    }
+
+    .pin-label {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(9, 13, 21, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #eef2f8;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .pin-label b {
+      color: var(--accent-soft);
+      margin-right: 5px;
+    }
+
+    /* Bottom Navigation Dock */
+    #dock {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 99px;
+      background: rgba(10, 15, 23, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(18px);
+      max-width: 94vw;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    #dock::-webkit-scrollbar {
+      display: none;
+    }
+
+    #dock button {
+      border: 0;
+      background: transparent;
+      color: #8b98ab;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 99px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.25s, background 0.25s;
+    }
+
+    #dock button span.num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      opacity: 0.7;
+    }
+
+    #dock button:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    #dock button.active {
+      background: rgba(255, 122, 26, 0.18);
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(255, 122, 26, 0.45);
+    }
+
+    #dock button.active span.num {
+      color: var(--accent-soft);
+      opacity: 1;
+    }
+
+    /* Scroll cue on hero */
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 26px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8b98ab;
+    }
+
+    .mouse {
+      width: 18px;
+      height: 28px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      position: relative;
+    }
+
+    .mouse::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 5px;
+      width: 2.5px;
+      height: 5px;
+      margin-left: -1.25px;
+      border-radius: 2px;
+      background: var(--accent);
+      animation: wheel 1.8s ease-in-out infinite;
+    }
+
+    @keyframes wheel {
+
+      0%,
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      65% {
+        transform: translateY(9px);
+        opacity: 0.15;
+      }
+    }
+
+    #note {
+      position: fixed;
+      right: 18px;
+      bottom: 24px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #6f7c8e;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    @media (min-width: 801px) {
+      section:nth-of-type(even) {
+        justify-content: flex-end;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      #note {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .sec-counter {
+        display: none;
+      }
+
+      b.logo {
+        font-size: 13.5px;
+      }
+
+      .btn {
+        padding: 9px 15px;
+        font-size: 12.5px;
+      }
+    }
+
+    @media (max-width: 800px) {
+      header {
+        padding: 14px 4.5vw;
+      }
+
+      .orbit-hint {
+        display: none;
+      }
+
+      section {
+        align-items: flex-end;
+        padding: 0 4.5vw 86px;
+      }
+
+      .t {
+        width: 100%;
+        max-width: none;
+        background: rgba(9, 13, 21, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        backdrop-filter: blur(18px);
+        padding: 20px;
+        border-radius: 20px;
+      }
+
+      .quote-card {
+        padding: 0;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        backdrop-filter: none;
+      }
+
+      p {
+        font-size: 14px;
+        margin-bottom: 16px;
+      }
+
+      #pins {
+        display: none;
+      }
+
+      #dock {
+        bottom: 12px;
+        padding: 5px;
+      }
+
+      #dock button {
+        padding: 6px 10px;
+        font-size: 11px;
+      }
+
+      #dock button span.lbl {
+        display: none;
+      }
+
+      #dock button.active span.lbl {
+        display: inline;
+      }
+
+      .scroll-cue {
+        display: none;
+      }
+    }
+
+    /* ===== Homepage below the hero ===== */
+    body.past canvas,
+    body.past #shade,
+    body.past #pins,
+    body.past #dock,
+    body.past #note {
+      display: none !important;
+    }
+
+    header {
+      transition: background .3s, backdrop-filter .3s, border-color .3s;
+      border-bottom: 1px solid transparent;
+    }
+
+    body.past header {
+      background: rgba(7, 10, 15, .82);
+      backdrop-filter: blur(16px);
+      border-bottom-color: rgba(255, 255, 255, .08);
+    }
+
+    body.past .sec-counter,
+    body.past .orbit-hint {
+      display: none;
+    }
+
+    .topnav {
+      display: flex;
+      gap: 4px;
+    }
+
+    .topnav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 99px;
+      transition: .2s;
+    }
+
+    .topnav a:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, .07);
+    }
+
+    #rest {
+      position: relative;
+      z-index: 5;
+      background: var(--bg);
+      user-select: text;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 5vw;
+    }
+
+    .blk {
+      padding: 110px 0 40px;
+    }
+
+    .rv {
+      opacity: 0;
+      transform: perspective(1000px) rotateX(14deg) translateY(46px);
+      transition: opacity .8s cubic-bezier(.22, 1, .36, 1), transform .8s cubic-bezier(.22, 1, .36, 1);
+      transition-delay: var(--d, 0s);
+    }
+
+    .rv.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .sec-head {
+      max-width: 720px;
+      margin-bottom: 34px;
+    }
+
+    .sec-head p {
+      margin-bottom: 0;
+    }
+
+    /* catalog */
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 26px;
+      position: sticky;
+      top: 64px;
+      z-index: 6;
+      padding: 12px 0;
+      background: linear-gradient(var(--bg) 70%, transparent);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .chip {
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, .04);
+      color: var(--muted);
+      font: 600 12.5px 'Plus Jakarta Sans', sans-serif;
+      padding: 8px 14px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .chip:hover {
+      color: #fff;
+      border-color: rgba(255, 122, 26, .5);
+    }
+
+    .chip.on {
+      background: rgba(255, 122, 26, .18);
+      color: #fff;
+      border-color: rgba(255, 122, 26, .6);
+    }
+
+    .chip em {
+      font-style: normal;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      opacity: .7;
+      margin-left: 6px;
+    }
+
+    #q {
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid var(--glass-border);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 99px;
+      font: 500 13.5px 'Plus Jakarta Sans', sans-serif;
+      width: 230px;
+      outline: none;
+      user-select: text;
+    }
+
+    #q:focus {
+      border-color: rgba(255, 122, 26, .6);
+    }
+
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(262px, 1fr));
+      gap: 20px;
+      perspective: 1400px;
+    }
+
+    .card {
+      position: relative;
+      border-radius: 20px;
+      background: linear-gradient(160deg, rgba(24, 32, 46, .9), rgba(12, 17, 26, .95));
+      border: 1px solid rgba(255, 255, 255, .1);
+      overflow: hidden;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform .25s cubic-bezier(.22, 1, .36, 1), border-color .25s, box-shadow .25s;
+      will-change: transform;
+    }
+
+    .card:hover {
+      border-color: rgba(255, 122, 26, .5);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, .55), 0 0 40px rgba(255, 122, 26, .08);
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .12), transparent 60%);
+      opacity: 0;
+      transition: opacity .25s;
+    }
+
+    .card:hover::after {
+      opacity: 1;
+    }
+
+    .pimg {
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 40%, #fff 0%, #e9edf3 70%);
+      overflow: hidden;
+    }
+
+    .pimg img {
+      width: 88%;
+      height: 88%;
+      object-fit: contain;
+      transform: translateZ(50px);
+      transition: transform .4s cubic-bezier(.22, 1, .36, 1);
+      mix-blend-mode: multiply;
+    }
+
+    .card:hover .pimg img {
+      transform: translateZ(70px) scale(1.07);
+    }
+
+    .ph {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 40%, #2a3447, #121926);
+      color: var(--accent);
+    }
+
+    .cbody {
+      padding: 16px 18px 18px;
+      transform: translateZ(24px);
+    }
+
+    .ccat {
+      font: 600 10px 'JetBrains Mono', monospace;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+    }
+
+    .cname {
+      font: 400 18px 'Archivo Black', sans-serif;
+      line-height: 1.15;
+      margin: 6px 0 10px;
+    }
+
+    .crow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price {
+      font: 700 17px 'Plus Jakarta Sans', sans-serif;
+      color: #ffa04d;
+    }
+
+    .price small {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0;
+      text-transform: none;
+      font-family: inherit;
+      font-weight: 500;
+    }
+
+    .add {
+      border: 1px solid rgba(255, 255, 255, .18);
+      background: rgba(255, 255, 255, .06);
+      color: #fff;
+      border-radius: 99px;
+      width: 34px;
+      height: 34px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .add:hover,
+    .add.on {
+      background: var(--accent);
+      color: #0b0f15;
+      border-color: var(--accent);
+    }
+
+    #empty {
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      padding: 60px 0;
+    }
+
+    /* modal */
+    #md {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 4vh 4vw;
+      background: rgba(4, 6, 10, .78);
+      backdrop-filter: blur(10px);
+    }
+
+    #md.open {
+      display: flex;
+      animation: fade .25s;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0
+      }
+    }
+
+    .mbox {
+      width: min(1020px, 100%);
+      max-height: 92vh;
+      overflow: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-radius: 26px;
+      background: #0d1320;
+      border: 1px solid rgba(255, 255, 255, .14);
+      box-shadow: 0 40px 100px rgba(0, 0, 0, .7);
+      animation: pop .4s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    @keyframes pop {
+      from {
+        transform: perspective(1000px) rotateX(10deg) scale(.94);
+        opacity: 0
+      }
+    }
+
+    .mimg {
+      background: radial-gradient(circle at 50% 40%, #fff, #e3e8ef 75%);
+      display: grid;
+      place-items: center;
+      min-height: 340px;
+      perspective: 900px;
+    }
+
+    .mimg img {
+      width: 86%;
+      max-height: 70vh;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      transition: transform .15s;
+    }
+
+    .minfo {
+      padding: 30px 30px 26px;
+    }
+
+    .minfo h3 {
+      font: 400 clamp(24px, 3vw, 34px) 'Archivo Black', sans-serif;
+      line-height: 1.1;
+      margin: 8px 0 12px;
+    }
+
+    .minfo p {
+      margin-bottom: 18px;
+      font-size: 14.5px;
+    }
+
+    .tbl {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+    }
+
+    .tbl td {
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .tbl td:first-child {
+      color: #8b98ab;
+      font: 600 10.5px 'JetBrains Mono', monospace;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      width: 44%;
+    }
+
+    .tbl td:last-child {
+      font-weight: 600;
+    }
+
+    .mx {
+      position: fixed;
+      top: 3vh;
+      right: 3vw;
+      z-index: 31;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .2);
+      background: rgba(0, 0, 0, .5);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      display: none;
+    }
+
+    #md.open~.mx {
+      display: block;
+    }
+
+    /* sections */
+    .strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .stat {
+      padding: 22px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 255, 255, .09);
+    }
+
+    .stat b {
+      display: block;
+      font: 400 30px 'Archivo Black', sans-serif;
+      color: #ffa04d;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .why {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .why li {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 255, 255, .08);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      gap: 9px;
+      align-items: center;
+    }
+
+    .why li::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .marq {
+      overflow: hidden;
+      border-block: 1px solid rgba(255, 255, 255, .08);
+      padding: 18px 0;
+      margin-top: 70px;
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+
+    .mtrack {
+      display: flex;
+      gap: 44px;
+      width: max-content;
+      animation: mq 40s linear infinite;
+      font: 400 22px 'Archivo Black', sans-serif;
+      color: rgba(255, 255, 255, .28);
+      white-space: nowrap;
+    }
+
+    .mtrack span::after {
+      content: '✦';
+      color: var(--accent);
+      margin-left: 44px;
+      font-size: 14px;
+    }
+
+    @keyframes mq {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .fact {
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, .09);
+      background: rgba(255, 255, 255, .03);
+      padding: 8px 22px;
+    }
+
+    .ccard {
+      padding: 30px;
+      border-radius: 24px;
+      background: linear-gradient(150deg, rgba(255, 122, 26, .14), rgba(13, 19, 32, .9));
+      border: 1px solid rgba(255, 122, 26, .3);
+    }
+
+    .ccard h2 {
+      font-size: clamp(28px, 3.4vw, 44px);
+    }
+
+    .ccard a.big {
+      font: 400 clamp(22px, 3vw, 34px) 'Archivo Black', sans-serif;
+      color: #fff;
+      text-decoration: none;
+      display: block;
+      margin: 14px 0 4px;
+    }
+
+    footer {
+      margin-top: 90px;
+      padding: 34px 0 50px;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      color: #8b98ab;
+      font-size: 12.5px;
+    }
+
+    footer .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    footer a {
+      color: #b6c0cf;
+      text-decoration: none;
+      margin-right: 14px;
+    }
+
+    footer a:hover {
+      color: var(--accent-soft);
+    }
+
+    #qb {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 12;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, #ff882e, #ff6a00);
+      color: #0b0f15;
+      font: 700 13.5px 'Plus Jakarta Sans', sans-serif;
+      border: 0;
+      cursor: pointer;
+      box-shadow: 0 14px 34px rgba(255, 122, 26, .4);
+    }
+
+    body.past #qb.has {
+      display: inline-flex;
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 80px;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 40;
+      background: #121926;
+      border: 1px solid rgba(255, 255, 255, .18);
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .3s;
+    }
+
+    #toast.on {
+      opacity: 1;
+      transform: translateX(-50%);
+    }
+
+    @media (max-width:860px) {
+      .topnav {
+        display: none
+      }
+
+      .two,
+      .mbox {
+        grid-template-columns: 1fr
+      }
+
+      .why {
+        grid-template-columns: 1fr
+      }
+
+      .tools {
+        top: 58px
+      }
+
+      #q {
+        width: 100%
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .rv {
+        transition: none;
+        opacity: 1;
+        transform: none
+      }
+
+      .mtrack {
+        animation: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="bg"></canvas>
+  <div id="shade"></div>
+  <canvas id="c"></canvas>
+  <div id="bar"></div>
+
+  <div id="pins" aria-hidden="true">
+    <div class="pin" data-y="1.94" data-ex="2.55" data-r="0.48"><span class="pin-dot"></span><span
+        class="pin-line"></span><span class="pin-label"><b>05</b>Washer</span></div>
+    <div class="pin" data-y="1.75" data-ex="2.20" data-r="0.44"><span class="pin-dot"></span><span
+        class="pin-line"></span><span class="pin-label"><b>04</b>Lock Nut</span></div>
+    <div class="pin" data-y="1.35" data-ex="1.10" data-r="0.28"><span class="pin-dot"></span><span
+        class="pin-line"></span><span class="pin-label"><b>03</b>M10 Stud</span></div>
+    <div class="pin" data-y="0.50" data-ex="0.60" data-r="0.36"><span class="pin-dot"></span><span
+        class="pin-line"></span><span class="pin-label"><b>02</b>Swivel Collar</span></div>
+    <div class="pin" data-y="0.095" data-ex="0.00" data-r="0.98"><span class="pin-dot"></span><span
+        class="pin-line"></span><span class="pin-label"><b>01</b>Rubber Base</span></div>
+  </div>
+
+  <header>
+    <a class="brand" href="#hero" onclick="jumpTo(0);return false;">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3v9m-3-7h6m-3 7l-5 3.5h10L12 12zM4 18.5h16a1.5 1.5 0 010 3H4a1.5 1.5 0 010-3z" stroke="#ff7a1a"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <b class="logo">AARUSH<i>.</i> ENTERPRISES</b>
+    </a>
+    <div class="header-right">
+      <nav class="topnav"><a href="#catalog">Products</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <div class="hud-pill sec-counter"><strong id="secNum">01</strong> / 06</div>
+      <button type="button" class="hud-pill orbit-hint" id="orbitBtn"
+        title="Drag anywhere on the 3D view to rotate, or click to reset angle">
+        <span class="orbit-dot"></span><span id="orbitTxt">Drag 3D</span>
+      </button>
+      <a class="btn" href="#quote" onclick="jumpTo(5);return false;">Get a Quote</a>
+    </div>
+  </header>
+
+  <section id="hero" class="on">
+    <div class="t">
+      <div class="eyebrow"><span class="pulse"></span><small>PUNE · SINCE 2016</small></div>
+      <h1>Built to<br>stay <i>level.</i></h1>
+      <p>Precision levelling feet, anti-vibration pads, and chemical anchors engineered for industrial machinery and
+        furniture.</p>
+      <div class="actions">
+        <button type="button" class="btn" onclick="jumpTo(1)">Explore Range ↓</button>
+        <a class="btn btn-ghost" href="#quote" onclick="jumpTo(5);return false;">Get a Quote</a>
+      </div>
+      <div class="scroll-cue"><span class="mouse"></span>Scroll or drag 3D model</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="t">
+      <div class="eyebrow"><span class="pulse"></span><small>EXPLODED VIEW</small></div>
+      <h2>Every part,<br>in <i>clear view.</i></h2>
+      <p>Base pad, swivel collar, hex shoulder, threaded stud, lock nut, and washer separate cleanly as you scroll
+        through the assembly.</p>
+      <div class="specs">
+        <div class="spec"><span class="spec-k">Architecture</span><span class="spec-v">6-Part Modular</span></div>
+        <div class="spec"><span class="spec-k">Articulation</span><span class="spec-v">Swivel Ball Joint</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="t">
+      <div class="eyebrow"><span class="pulse"></span><small>STAINLESS STEEL</small></div>
+      <h2>Stainless steel<br>levelling <i>feet</i></h2>
+      <p>Corrosion-resistant SS construction machined for cleanrooms, packaging lines, and heavy equipment.</p>
+      <div class="specs">
+        <div class="spec"><span class="spec-k">Thread</span><span class="spec-v">M10</span></div>
+        <div class="spec"><span class="spec-k">Base Diameter</span><span class="spec-v">60 mm</span></div>
+        <div class="spec"><span class="spec-k">Load Capacity</span><span class="spec-v">Up to 100 kg</span></div>
+        <div class="spec highlight"><span class="spec-k">Unit Price</span><span class="spec-v">≈ ₹100 / piece</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="t">
+      <div class="eyebrow"><span class="pulse"></span><small>ANCHORING</small></div>
+      <h2>Chemical<br>anchor <i>studs</i></h2>
+      <p>High-strength threaded studs with chamfered chisel tip, paired with precision hex nut and flat washer.</p>
+      <div class="specs">
+        <div class="spec"><span class="spec-k">Included</span><span class="spec-v">Nut &amp; Washer</span></div>
+        <div class="spec"><span class="spec-k">Substrate</span><span class="spec-v">Concrete / Stone</span></div>
+        <div class="spec"><span class="spec-k">Installation</span><span class="spec-v">Resin Bonded</span></div>
+        <div class="spec highlight"><span class="spec-k">Unit Price</span><span class="spec-v">≈ ₹50 / piece</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="t">
+      <div class="eyebrow"><span class="pulse"></span><small>LEVELLING PADS</small></div>
+      <h2>Pads and<br><i>mounts</i></h2>
+      <p>Polyamide and stainless steel pads in a wide range of diameters and load ratings for stable, vibration-damped
+        support.</p>
+      <div class="specs">
+        <div class="spec"><span class="spec-k">Materials</span><span class="spec-v">Polyamide &amp; SS</span></div>
+        <div class="spec"><span class="spec-k">Stability</span><span class="spec-v">Anti-Vibration</span></div>
+        <div class="spec"><span class="spec-k">Sizing</span><span class="spec-v">Multiple Sizes</span></div>
+        <div class="spec"><span class="spec-k">Base</span><span class="spec-v">Bolt-Down Option</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quote">
+    <div class="t quote-card">
+      <div class="eyebrow"><span class="pulse"></span><small>GET IN TOUCH</small></div>
+      <h2>Tell us what<br>you <i>need.</i></h2>
+      <div class="addr-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <span>Datta Nagar, Pune 411046, Maharashtra</span>
+      </div>
+      <div class="trust-row">
+        <span>Est. 2016</span>
+        <span>Bulk &amp; OEM Supply</span>
+        <span>Direct Factory Pricing</span>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" onclick="showCatalog()">Browse All Products ↓</button>
+        <a class="btn btn-ghost" href="tel:08047635117">Call +91 8047635117</a>
+      </div>
+    </div>
+  </section>
+
+  <nav id="dock" aria-label="Section navigation"></nav>
+  <div id="note">Interactive 3D · Drag model to inspect</div>
+
+  <template id="phT">
+    <div class="ph"><svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+        <path d="M12 3v9m-3-7h6m-3 7l-5 3.5h10L12 12zM4 18.5h16a1.5 1.5 0 010 3H4a1.5 1.5 0 010-3z"
+          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg></div>
+  </template>
+  <main id="rest">
+    <div class="wrap">
+      <div class="blk" id="catalog">
+        <div class="sec-head rv">
+          <div class="eyebrow"><span class="pulse"></span><small>THE FULL RANGE</small></div>
+          <h2>Pick a part.<br>See it <i>up close.</i></h2>
+          <p>Every product Aarush Enterprises supplies, with specifications and approximate prices from our price list.
+            Tilt the cards, open one for details, and add what you need to your quote list.</p>
+        </div>
+        <div class="tools">
+          <div class="chips" id="chips"></div><input id="q" type="search" placeholder="Search products, M10, nylon…"
+            aria-label="Search products">
+        </div>
+        <div id="grid"></div>
+        <div id="empty">No products match. Try another word or category.</div>
+      </div>
+
+      <div class="blk" id="about">
+        <div class="two">
+          <div class="rv">
+            <div class="eyebrow"><span class="pulse"></span><small>ABOUT US</small></div>
+            <h2>Pune made.<br>Trusted <i>since 2016.</i></h2>
+            <p>Established in 2016 at Pune, Maharashtra, Aarush Enterprises is a sole proprietorship firm. Our products
+              are widely acclaimed among our clientele for their designs, quality and reliability, and we maintain
+              timelines and quality while offering cost-effective solutions and timely shipment of every order.</p>
+            <div class="strip" style="grid-template-columns:repeat(2,1fr)">
+              <div class="stat"><b>2016</b><span>Established, Pune</span></div>
+              <div class="stat"><b>93%</b><span>Call response rate</span></div>
+              <div class="stat"><b>≤ 10</b><span>Team members</span></div>
+              <div class="stat"><b>₹40L–1.5Cr</b><span>Annual turnover</span></div>
+            </div>
+          </div>
+          <div class="rv" style="--d:.12s"><small style="display:block;margin-bottom:14px">WHY US</small>
+            <ul class="why">
+              <li>Reliable range of products</li>
+              <li>Well managed services</li>
+              <li>Experienced professionals</li>
+              <li>Strict quality standards</li>
+              <li>Timely delivery</li>
+              <li>Strong vendor base</li>
+              <li>Wide distribution network</li>
+              <li>Huge warehouse</li>
+              <li>Customized packaging</li>
+              <li>Competitive pricing</li>
+            </ul>
+            <div class="fact" style="margin-top:22px">
+              <table class="tbl" style="margin:0">
+                <tr>
+                  <td>Business</td>
+                  <td>Trader – Retailer · Retail, Wholesale, Services</td>
+                </tr>
+                <tr>
+                  <td>Proprietor</td>
+                  <td>Savita Kummanna Mutgekar</td>
+                </tr>
+                <tr>
+                  <td>GST No.</td>
+                  <td>27CYHPM6930L1ZV (since 09-07-2017)</td>
+                </tr>
+                <tr>
+                  <td>Payment</td>
+                  <td>Cash, Cheque, Credit Card, Bank Transfer</td>
+                </tr>
+                <tr>
+                  <td>Shipment</td>
+                  <td>By road</td>
+                </tr>
+                <tr>
+                  <td>Banker</td>
+                  <td>Janaseva Sahakari Bank Ltd</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="marq">
+          <div class="mtrack" id="mq"></div>
+        </div>
+      </div>
+
+      <div class="blk" id="contact">
+        <div class="two">
+          <div class="ccard rv">
+            <div class="eyebrow"><span class="pulse"></span><small>GET THE PRICE FAST</small></div>
+            <h2>Tell us what<br>you <i>need.</i></h2>
+            <p>We send you the price immediately. Add products to your quote list above, or call us directly.</p>
+            <a class="big" href="tel:08047635117">+91 8047635117</a>
+            <div style="color:var(--muted);font-size:13px;margin-bottom:22px">Mangesh Mudgekar (Manager) · 93% call
+              response rate</div>
+            <div class="actions"><a class="btn" href="https://www.arushenterprises.in/enquiry.html" target="_blank"
+                rel="noopener">Send Enquiry →</a><a class="btn btn-ghost"
+                href="https://maps.google.com?q=18.49318000,73.92938000" target="_blank" rel="noopener">Get
+                Directions</a></div>
+          </div>
+          <div class="rv" style="--d:.12s"><small style="display:block;margin-bottom:12px">VISIT US</small>
+            <div class="fact">
+              <table class="tbl" style="margin:0">
+                <tr>
+                  <td>Address</td>
+                  <td>Sr.No.43, Land No.3, Opposite Kelkar Auto., Datta Nagar, Katraj Post Office, Pune – 411046,
+                    Maharashtra</td>
+                </tr>
+                <tr>
+                  <td>Verified</td>
+                  <td>TrustSEAL Verified · Payment Protected</td>
+                </tr>
+                <tr>
+                  <td>GST No.</td>
+                  <td>27CYHPM6930L1ZV</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <div class="wrap">
+        <div>© Aarush Enterprises · Datta Nagar, Pune 411046</div>
+        <div><a href="https://www.arushenterprises.in/our-products.html" target="_blank" rel="noopener">All
+            products</a><a href="https://www.arushenterprises.in/profile.html" target="_blank" rel="noopener">Company
+            profile</a><a href="https://www.arushenterprises.in/testimonial.html" target="_blank"
+            rel="noopener">Testimonials</a><a href="https://www.arushenterprises.in/photos.html" target="_blank"
+            rel="noopener">Photos</a></div>
+      </div>
+    </footer>
+  </main>
+  <div id="md" role="dialog" aria-modal="true">
+    <div class="mbox" id="mbox"></div>
+  </div>
+  <button class="mx" id="mx" aria-label="Close">×</button>
+  <button id="qb" type="button"><span id="qn">0</span> in quote list · Send →</button>
+  <div id="toast"></div>
+  <script>
+    const FS = `precision highp float;
+    uniform vec2 R; uniform float yaw, pitch, dist, time; uniform int model, aa; uniform float ex; uniform vec2 off;
+    float hexP(vec2 p, float r){ p = abs(p); return max(p.x * 0.866025 + p.y * 0.5, p.y) - r; }
+    float cyl(vec3 p, float r, float h, float b){
+      vec2 d = vec2(length(p.xz) - r + b, abs(p.y) - h + b);
+      return min(max(d.x, d.y), 0.0) + length(max(d, 0.0)) - b;
+    }
+    float thread(vec3 p, float r, float h){
+      float a = atan(p.z, p.x + 1e-6);
+      float t = abs(fract(p.y * 8.2 - a / 6.2831853) - 0.5) * 2.0;
+      float d = length(p.xz) - r + 0.042 * smoothstep(0.08, 0.92, t);
+      float topChamfer = (p.y - (h - 0.12) + length(p.xz) - r * 0.72) * 0.707;
+      return max(max(d, abs(p.y) - h), topChamfer) * 0.6;
+    }
+    float nut(vec3 p, float r, float h){
+      float d = max(hexP(p.xz, r), abs(p.y) - h);
+      d = max(d, (length(p.xz) - r * 1.12 + (abs(p.y) - h + 0.075)) * 0.707);
+      return max(d, 0.21 - length(p.xz));
+    }
+    vec2 U(vec2 a, vec2 b){ return a.x < b.x ? a : b; }
+
+    vec2 map(vec3 p){
+      vec2 s = vec2(1e5, 0.0);
+      if(model == 0 || model == 1){
+        float bm = model == 0 ? 2.0 : 1.0;
+        // Base with subtle vulcanized grip rim
+        float rim = (model == 0) ? 0.006 * sin(atan(p.z, p.x + 1e-6) * 32.0) * smoothstep(0.88, 1.0, length(p.xz)) : 0.0;
+        float base = cyl(p - vec3(0.0, 0.095, 0.0), 1.02, 0.095, 0.042) + rim;
+        base = max(base, -cyl(p - vec3(0.0, 0.0, 0.0), 0.72, 0.02, 0.005));
+        s = U(s, vec2(base, bm));
+        // Tapered swivel skirt
+        float y = p.y - 0.30 - ex * 0.35;
+        float rr = mix(0.95, 0.55, clamp((y + 0.12) / 0.24, 0.0, 1.0));
+        float groove = 0.012 * (1.0 - smoothstep(0.0, 0.04, abs(y + 0.02)));
+        s = U(s, vec2((max(length(p.xz) - rr, abs(y) - 0.12) + groove) * 0.8, 1.0));
+        // Swivel collar
+        s = U(s, vec2(cyl(p - vec3(0.0, 0.50 + ex * 0.60, 0.0), 0.34, 0.10, 0.04), 1.0));
+        // Hex shoulder
+        float hsh = max(hexP(p.xz, 0.36), abs(p.y - 0.72 - ex * 0.80) - 0.12) - 0.012;
+        hsh = max(hsh, (length(p.xz) - 0.41 + (abs(p.y - 0.72 - ex * 0.80) - 0.07)) * 0.707);
+        s = U(s, vec2(hsh, 1.0));
+        // Threaded stud
+        s = U(s, vec2(thread(p - vec3(0.0, 1.85 + ex * 1.10, 0.0), 0.25, 1.05), 1.0));
+        // Lock nut
+        s = U(s, vec2(nut(p - vec3(0.0, 1.75 + ex * 2.20, 0.0), 0.43, 0.14), 1.0));
+        // Brass/zinc accent washer
+        s = U(s, vec2(max(cyl(p - vec3(0.0, 1.94 + ex * 2.55, 0.0), 0.49, 0.035, 0.015), 0.24 - length(p.xz)), 3.0));
+      } else if(model == 2){
+        // Chemical anchor stud with chamfered chisel tip & depth-marker ring
+        float stud = thread(p - vec3(0.0, 1.72, 0.0), 0.27, 1.56);
+        float tip = cyl(p - vec3(0.0, 0.14, 0.0), 0.24, 0.14, 0.02);
+        tip = max(tip, (length(p.xz) - 0.25 + (0.20 - p.y)) * 0.707);
+        s = U(s, vec2(min(stud, tip), 1.0));
+        // Copper/orange resin depth band
+        s = U(s, vec2(cyl(p - vec3(0.0, 1.45, 0.0), 0.285, 0.055, 0.01), 4.0));
+        // Flat washer + heavy hex nut
+        s = U(s, vec2(max(cyl(p - vec3(0.0, 2.22, 0.0), 0.58, 0.048, 0.016), 0.26 - length(p.xz)), 3.0));
+        s = U(s, vec2(nut(p - vec3(0.0, 2.48, 0.0), 0.47, 0.21), 1.0));
+      } else {
+        // Pads & mounts: stepped elastomer shock-absorbing base + polyamide dome + SS hardware
+        float padBase = cyl(p - vec3(0.0, 0.18, 0.0), 1.08, 0.18, 0.08);
+        float rib = 0.014 * (1.0 - smoothstep(0.0, 0.035, abs(p.y - 0.18)));
+        s = U(s, vec2(padBase + rib, 2.0));
+        float dome = cyl(p - vec3(0.0, 0.46, 0.0), 0.84, 0.13, 0.055);
+        s = U(s, vec2(dome, 4.0));
+        s = U(s, vec2(cyl(p - vec3(0.0, 0.61, 0.0), 0.52, 0.03, 0.012), 1.0));
+        s = U(s, vec2(thread(p - vec3(0.0, 1.32, 0.0), 0.23, 0.74), 1.0));
+        s = U(s, vec2(nut(p - vec3(0.0, 0.78, 0.0), 0.42, 0.15), 1.0));
+      }
+      return s;
+    }
+
+    vec3 nor(vec3 p){
+      vec2 e = vec2(0.0022, -0.0022);
+      return normalize(e.xyy*map(p+e.xyy).x + e.yyx*map(p+e.yyx).x + e.yxy*map(p+e.yxy).x + e.xxx*map(p+e.xxx).x);
+    }
+
+    float shadow(vec3 o, vec3 d){
+      float r = 1.0, t = 0.03;
+      for(int i = 0; i < 44; i++){
+        float h = map(o + d * t).x;
+        r = min(r, 7.5 * h / t);
+        t += clamp(h, 0.02, 0.2);
+        if(r < 0.001 || t > 7.0) break;
+      }
+      return clamp(r, 0.0, 1.0);
+    }
+
+    float ao(vec3 p, vec3 n){
+      float o = 0.0, s = 1.0;
+      for(int i = 1; i < 6; i++){
+        float h = 0.055 * float(i);
+        o += (h - map(p + n * h).x) * s;
+        s *= 0.7;
+      }
+      return clamp(1.0 - 1.85 * o, 0.0, 1.0);
+    }
+
+    vec3 env(vec3 d){
+      vec3 c = mix(vec3(0.08, 0.09, 0.12), vec3(0.56, 0.63, 0.74), smoothstep(-0.35, 0.72, d.y));
+      // Studio key softbox
+      c += vec3(1.85, 1.80, 1.72) * smoothstep(0.84, 0.975, dot(d, normalize(vec3(-0.78, 0.48, 0.52))));
+      // Warm orange rim strip
+      c += vec3(1.45, 0.68, 0.24) * smoothstep(0.80, 0.97, dot(d, normalize(vec3(0.92, 0.14, -0.22))));
+      // Cool cyan-blue secondary rim
+      c += vec3(0.55, 0.80, 1.15) * smoothstep(0.86, 0.985, dot(d, normalize(vec3(0.25, 0.22, 1.0))));
+      // Overhead studio strip
+      c += vec3(0.95) * smoothstep(0.76, 0.98, d.y);
+      return c;
+    }
+
+    vec3 aces(vec3 x){
+      return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+    }
+
+    vec4 render(vec2 f){
+      vec2 uv = (2.0 * f - R) / R.y - off;
+      vec3 ta = vec3(0.0, 1.5 + ex * 1.2, 0.0);
+      vec3 ro = ta + dist * vec3(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch));
+      vec3 w = normalize(ta - ro);
+      vec3 u = normalize(cross(w, vec3(0.0, 1.0, 0.0)));
+      vec3 v = cross(u, w);
+      vec3 rd = normalize(uv.x * u + uv.y * v + 4.0 * w);
+
+      float t = 0.0;
+      vec2 h = vec2(0.0);
+      bool hit = false;
+      for(int i = 0; i < 240; i++){
+        h = map(ro + rd * t);
+        if(h.x < 0.0011){ hit = true; break; }
+        t += h.x;
+        if(t > 30.0) break;
+      }
+
+      if(hit){
+        vec3 p = ro + rd * t;
+        vec3 n = nor(p);
+        vec3 r = reflect(rd, n);
+        vec3 l = normalize(vec3(-0.55, 0.82, 0.55));
+        float dif = max(dot(n, l), 0.0) * shadow(p + n * 0.01, l);
+        float o = ao(p, n);
+        float fr = pow(1.0 - max(dot(n, -rd), 0.0), 4.5);
+        vec3 c;
+
+        if(h.y == 1.0 || h.y == 3.0){
+          // Machined stainless steel / warm brass-zinc washer
+          float grain = 0.96 + 0.04 * sin(p.y * 95.0 + atan(p.z, p.x + 1e-6) * 2.0);
+          vec3 base = (h.y == 1.0 ? vec3(0.80, 0.83, 0.88) : vec3(0.92, 0.72, 0.42)) * grain;
+          float spec = pow(max(dot(r, l), 0.0), 42.0) * (0.45 + 0.55 * dif);
+          c = base * env(r) * (0.42 + 0.58 * o) * 0.92 + base * dif * 0.22 + vec3(1.0) * spec * 0.35 + fr * 0.34;
+        } else {
+          // Molded elastomer rubber (2) or industrial orange polyamide (4)
+          vec3 base = h.y == 2.0 ? vec3(0.028, 0.031, 0.036) : vec3(0.90, 0.30, 0.04);
+          float spec = pow(max(dot(r, l), 0.0), 28.0) * dif;
+          c = base * (0.48 * o + 1.35 * dif) + env(r) * (0.04 + 0.48 * fr) * o + spec * 0.24;
+        }
+        c = aces(c * 0.92);
+        return vec4(pow(c, vec3(0.4545)), 1.0);
+      }
+
+      if(rd.y < 0.0){
+        float tf = -ro.y / rd.y;
+        vec3 p = ro + rd * tf;
+        float fall = 1.0 - smoothstep(0.9, 3.6, length(p.xz));
+        if(fall > 0.0){
+          vec3 l = normalize(vec3(-0.55, 0.82, 0.55));
+          float a = (1.0 - shadow(p + vec3(0.0, 0.002, 0.0), l)) * 0.34 + (1.0 - ao(p, vec3(0.0, 1.0, 0.0))) * 0.72;
+          return vec4(0.0, 0.0, 0.0, clamp(a * fall, 0.0, 0.78));
+        }
+      }
+      return vec4(0.0);
+    }
+
+    void main(){
+      vec4 s = vec4(0.0);
+      for(int i = 0; i < 4; i++){
+        if(i >= aa) break;
+        vec2 o = aa == 1 ? vec2(0.0) : (aa == 2 ? vec2(float(i) * 0.5 - 0.25) : vec2(float(i / 2), float(i - 2 * (i / 2))) * 0.5 - 0.25);
+        vec4 c = render(gl_FragCoord.xy + o);
+        s += vec4(c.rgb * c.a, c.a);
+      }
+      gl_FragColor = s / float(aa);
+    }`;
+
+    function setup(cv) {
+      const g = cv.getContext('webgl', { premultipliedAlpha: true, preserveDrawingBuffer: true, alpha: true });
+      if (!g) throw new Error('No WebGL');
+      const p = g.createProgram();
+      for (const [t, s] of [[g.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'], [g.FRAGMENT_SHADER, FS]]) {
+        const o = g.createShader(t);
+        g.shaderSource(o, s);
+        g.compileShader(o);
+        if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw g.getShaderInfoLog(o);
+        g.attachShader(p, o);
+      }
+      g.linkProgram(p);
+      g.useProgram(p);
+      g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
+      g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
+      g.enableVertexAttribArray(0);
+      g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
+      const uR = g.getUniformLocation(p, 'R'),
+        uY = g.getUniformLocation(p, 'yaw'),
+        uPi = g.getUniformLocation(p, 'pitch'),
+        uD = g.getUniformLocation(p, 'dist'),
+        uM = g.getUniformLocation(p, 'model'),
+        uAA = g.getUniformLocation(p, 'aa'),
+        uEx = g.getUniformLocation(p, 'ex'),
+        uOff = g.getUniformLocation(p, 'off'),
+        uT = g.getUniformLocation(p, 'time');
+      return (m, yaw, pitch, dist, aa, ex, ox, oy, tm) => {
+        g.viewport(0, 0, cv.width, cv.height);
+        g.uniform2f(uR, cv.width, cv.height);
+        g.uniform1f(uY, yaw);
+        g.uniform1f(uPi, pitch);
+        g.uniform1f(uD, dist);
+        g.uniform1i(uM, m);
+        g.uniform1i(uAA, aa);
+        g.uniform1f(uEx, ex || 0);
+        g.uniform2f(uOff, ox || 0, oy || 0);
+        g.uniform1f(uT, tm || 0);
+        g.drawArrays(g.TRIANGLES, 0, 3);
+      };
+    }
+
+    const BG = `precision highp float;
+    uniform vec2 R, at; uniform float T, P;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float n(vec2 p){
+      vec2 i = floor(p), f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + 1.0), f.x), f.y);
+    }
+    float fbm(vec2 p){
+      float v = 0.0, a = 0.5;
+      for(int i = 0; i < 5; i++){ v += a * n(p); p = p * 2.03 + 7.1; a *= 0.5; }
+      return v;
+    }
+    float line(float x, float w){ return 1.0 - smoothstep(0.0, w, abs(fract(x - 0.5) - 0.5)); }
+
+    vec3 scene(int k, vec2 u){
+      vec3 c = vec3(0.0);
+      float hz = at.y + 0.22;
+      if(k == 0 || k == 5){
+        vec3 warm = k == 0 ? vec3(1.0, 0.42, 0.08) : vec3(1.0, 0.58, 0.22);
+        c = mix(vec3(0.02, 0.03, 0.055), vec3(0.085, 0.11, 0.175), 1.0 - smoothstep(hz, 1.0, u.y));
+        c += warm * 0.42 * exp(-abs(u.y - hz) * 4.8) * (k == 5 ? 1.75 : 1.0);
+        if(u.y > hz){
+          float x = u.x * 3.0;
+          float col = floor(x);
+          float top = hz + 0.08 + 0.34 * h(vec2(col, 3.0));
+          if(u.y < top){
+            c *= 0.46;
+            c += warm * 0.45 * step(0.84, h(floor(vec2(u.x * 40.0, u.y * 28.0)))) * step(0.42, fract(u.x * 40.0)) * step(0.52, fract(u.y * 28.0)) * 0.45;
+          }
+          for(int i = 0; i < 3; i++){
+            float fi = float(i);
+            float bx = u.x - (-1.2 + fi * 1.2) - (1.0 - u.y) * (0.35 + 0.1 * sin(T * 0.3 + fi));
+            c += vec3(0.52, 0.65, 0.92) * 0.085 * exp(-bx * bx * 26.0) * smoothstep(hz, 1.0, u.y);
+          }
+        } else {
+          float z = 0.35 / (hz - u.y + 0.001);
+          float x = u.x * z;
+          float g = max(line(x * 2.5, 0.03 * z), line(z * 2.5 - T * 0.25, 0.05 * z));
+          c = vec3(0.02, 0.026, 0.04) + warm * g * 0.48 * exp(-z * 0.58);
+          c += warm * 0.22 * exp(-(hz - u.y) * 9.0);
+        }
+        for(int i = 0; i < 3; i++){
+          float s = 9.0 + float(i) * 7.0;
+          vec2 q = u * s + vec2(sin(T * 0.4 + float(i)) * 0.6, -T * (0.7 + float(i) * 0.4));
+          vec2 id = floor(q);
+          vec2 f = fract(q) - 0.5 - 0.35 * (vec2(h(id), h(id + 5.0)) - 0.5);
+          c += warm * step(0.86, h(id + float(i) * 9.0)) * 0.011 / (dot(f, f) * 14.0 + 0.02) * 0.18;
+        }
+      } else if(k == 1){
+        c = mix(vec3(0.012, 0.075, 0.18), vec3(0.02, 0.18, 0.38), exp(-length(u - at) * 0.85));
+        vec2 q = u + vec2(T * 0.012, 0.0);
+        c += vec3(0.35, 0.72, 1.0) * (max(line(q.x * 12.0, 0.04), line(q.y * 12.0, 0.04)) * 0.07 + max(line(q.x * 2.4, 0.012), line(q.y * 2.4, 0.012)) * 0.18);
+        float r = length(u - at - vec2(0.0, 0.5));
+        for(int i = 0; i < 3; i++){
+          float rr = 0.55 + float(i) * 0.22;
+          float a = atan(u.y - at.y - 0.5, u.x - at.x);
+          c += vec3(0.5, 0.85, 1.0) * (1.0 - smoothstep(0.0, 0.004, abs(r - rr))) * step(0.45, fract(a * (4.0 + float(i) * 3.0) / 6.283 + T * 0.04 * (float(i) - 1.0))) * 0.5;
+        }
+        c += vec3(0.6, 0.9, 1.0) * 0.22 * exp(-abs(u.y - (fract(T * 0.13) * 2.4 - 1.2)) * 60.0);
+      } else if(k == 2){
+        vec2 q = u * 1.25;
+        float a = fbm(q + vec2(T * 0.045, 0.0));
+        float b = fbm(q * 1.2 + a * 2.5 - vec2(0.0, T * 0.065));
+        float v = fbm(q + b * 3.0);
+        c = mix(vec3(0.02, 0.03, 0.05), vec3(0.20, 0.28, 0.38), v);
+        c += vec3(0.85, 0.92, 1.0) * pow(max(0.0, sin(v * 17.0 + b * 6.0)), 14.0) * 0.38;
+        c += vec3(1.0, 0.5, 0.15) * pow(b, 4.0) * 0.95;
+        c *= 1.0 - 0.35 * length(u - at) * 0.5;
+      } else if(k == 3){
+        float g = fbm(u * 3.0) * 0.6 + fbm(u * 22.0) * 0.4;
+        c = vec3(0.28, 0.27, 0.26) * (0.42 + g * 0.78);
+        c -= 0.12 * step(0.965, n(u * 60.0));
+        c *= 1.0 - 0.32 * max(line(u.x * 1.1, 0.006), line(u.y * 1.4 + 0.2, 0.006));
+        vec2 d = u - at - vec2(0.0, 0.45);
+        c *= 0.25 + 1.12 * exp(-dot(d, d) * 1.1);
+        c *= vec3(1.08, 1.0, 0.92);
+        float s = u.x * 0.8 - u.y + 0.3;
+        c += vec3(1.0, 0.75, 0.45) * 0.09 * (1.0 - smoothstep(0.0, 0.12, abs(fract(s * 1.6 - T * 0.03) - 0.5) - 0.12));
+      } else {
+        c = mix(vec3(0.09, 0.02, 0.08), vec3(0.012, 0.02, 0.05), length(u - at) * 0.62);
+        vec2 d = u - at; d.y *= 2.6;
+        float r = length(d);
+        c += vec3(1.0, 0.42, 0.08) * pow(max(0.0, sin(r * 22.0 - T * 3.8)), 10.0) * exp(-r * 1.15) * 0.85;
+        for(int i = 0; i < 5; i++){
+          float fi = float(i);
+          float y = 0.45 + 0.09 * fi + sin(u.x * (5.0 + fi) + T * (2.0 + fi * 0.4)) * 0.065 * exp(-abs(u.x - at.x) * 0.4) * (1.0 - fi * 0.12);
+          c += mix(vec3(0.15, 0.78, 1.0), vec3(1.0, 0.35, 0.45), fi / 4.0) * 0.0022 / (abs(u.y - y) + 0.0045);
+        }
+      }
+      return c;
+    }
+
+    void main(){
+      vec2 u = (2.0 * gl_FragCoord.xy - R) / R.y;
+      int i = int(floor(P));
+      float f = smoothstep(0.15, 0.85, fract(P));
+      vec3 c = vec3(0.0);
+      for(int k = 0; k < 6; k++){
+        float w = 0.0;
+        if(k == i) w += 1.0 - f;
+        if(k == i + 1) w += f;
+        if(w > 0.001) c += scene(k, u) * w;
+      }
+      vec2 d = u - at; d.y *= 3.4;
+      float r = length(d);
+      c *= 1.0 - 0.52 * exp(-r * r * 14.0);
+      c += vec3(1.0, 0.52, 0.14) * (0.0042 / (abs(r - 0.50) + 0.006) + 0.0016 / (abs(r - 0.66) + 0.006) * (0.6 + 0.4 * sin(atan(d.y, d.x) * 3.0 - T * 1.5)));
+      c *= 1.0 - 0.14 * dot(u * 0.5, u * 0.5);
+      c += (h(u * 500.0 + fract(T)) - 0.5) * 0.022;
+      gl_FragColor = vec4(c, 1.0);
+    }`;
+
+    const bg = document.getElementById('bg'),
+      c = document.getElementById('c'),
+      shade = document.getElementById('shade'),
+      bar = document.getElementById('bar'),
+      dock = document.getElementById('dock'),
+      pinsWrap = document.getElementById('pins'),
+      pinEls = [...document.querySelectorAll('.pin')],
+      secNum = document.getElementById('secNum'),
+      orbitBtn = document.getElementById('orbitBtn'),
+      orbitTxt = document.getElementById('orbitTxt');
+
+    let AT = [0.7, -0.4], P = 0;
+    const g = bg.getContext('webgl', { preserveDrawingBuffer: true });
+    let back = () => { };
+    if (g) {
+      const pr = g.createProgram();
+      [[g.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'], [g.FRAGMENT_SHADER, BG]].forEach(([t, s]) => {
+        const o = g.createShader(t);
+        g.shaderSource(o, s);
+        g.compileShader(o);
+        if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw g.getShaderInfoLog(o);
+        g.attachShader(pr, o);
+      });
+      g.linkProgram(pr);
+      g.useProgram(pr);
+      g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
+      g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
+      g.enableVertexAttribArray(0);
+      g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
+      const U = k => g.getUniformLocation(pr, k),
+        uR = U('R'), uA = U('at'), uT = U('T'), uP = U('P');
+      back = (time) => {
+        const k = Math.min(1, 1200 / Math.max(innerWidth, innerHeight)),
+          w = (innerWidth * k) | 0,
+          h = (innerHeight * k) | 0;
+        if (bg.width !== w || bg.height !== h) { bg.width = w; bg.height = h; }
+        g.viewport(0, 0, w, h);
+        g.uniform2f(uR, w, h);
+        g.uniform2f(uA, AT[0], AT[1]);
+        g.uniform1f(uT, time ?? window.TIME ?? performance.now() / 1000);
+        g.uniform1f(uP, Math.min(P, 4.999));
+        g.drawArrays(g.TRIANGLES, 0, 3);
+      };
+    }
+
+    const S = [...document.querySelectorAll('section')];
+    const names = ['Levelling Feet', 'Exploded View', 'Stainless Steel', 'Anchor Studs', 'Pads & Mounts', 'Enquire Now'];
+    // Build bottom navigation dock
+    names.forEach((lbl, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = `<span class="num">0${idx + 1}</span><span class="lbl">${lbl}</span>`;
+      b.onclick = () => jumpTo(idx);
+      dock.appendChild(b);
+    });
+    const dockBtns = [...dock.querySelectorAll('button')];
+
+    // per section: [model, yaw, pitch, distance, explode, sideShift]
+    const K = [
+      [0, 0.42, 0.32, 13.0, 0.0, 0.70],
+      [0, 1.92, 0.22, 18.8, 1.0, -0.70],
+      [1, 3.92, 0.48, 12.0, 0.0, 0.70],
+      [2, 5.62, 0.24, 15.8, 0.0, -0.70],
+      [3, 7.42, 0.48, 11.2, 0.0, 0.70],
+      [1, 9.42, 0.30, 14.8, 0.0, -0.70]
+    ];
+
+    let draw, cur = 0, activeIdx = 0;
+    try {
+      draw = setup(c);
+    } catch (e) {
+      document.querySelector('p').textContent = '3D graphics could not start in this browser.';
+    }
+
+    const size = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const k = Math.min(dpr, 1280 / Math.max(innerWidth, innerHeight));
+      c.width = Math.max(1, (innerWidth * k) | 0);
+      c.height = Math.max(1, (innerHeight * k) | 0);
+    };
+    addEventListener('resize', size);
+    size();
+
+    // Interactive orbit + mouse parallax state
+    let orbitYaw = 0, orbitPitch = 0, targetOrbitYaw = 0, targetOrbitPitch = 0;
+    let pointerX = 0, pointerY = 0;
+    let dragging = false, lastX = 0, lastY = 0;
+
+    function updateOrbitUI() {
+      const moved = Math.abs(targetOrbitYaw) > 0.05 || Math.abs(targetOrbitPitch) > 0.05;
+      orbitBtn.classList.toggle('moved', moved);
+      orbitTxt.textContent = moved ? 'Reset 3D' : 'Drag 3D';
+    }
+
+    orbitBtn.onclick = () => {
+      targetOrbitYaw = 0;
+      targetOrbitPitch = 0;
+      updateOrbitUI();
+    };
+
+    c.addEventListener('pointerdown', e => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      document.body.classList.add('dragging');
+      c.setPointerCapture(e.pointerId);
+    });
+    c.addEventListener('pointermove', e => {
+      pointerX = (e.clientX / innerWidth - 0.5) * 2;
+      pointerY = (e.clientY / innerHeight - 0.5) * 2;
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      targetOrbitYaw -= dx * 0.0085;
+      targetOrbitPitch = Math.max(-0.55, Math.min(0.95, targetOrbitPitch + dy * 0.0065));
+      updateOrbitUI();
+    });
+    const endDrag = () => {
+      dragging = false;
+      document.body.classList.remove('dragging');
+    };
+    c.addEventListener('pointerup', endDrag);
+    c.addEventListener('pointercancel', endDrag);
+
+    window.addEventListener('mousemove', e => {
+      pointerX = (e.clientX / innerWidth - 0.5) * 2;
+      pointerY = (e.clientY / innerHeight - 0.5) * 2;
+    }, { passive: true });
+
+    window.jumpTo = (idx) => {
+      const clamped = Math.max(0, Math.min(K.length - 1, idx));
+      window.scrollTo({ top: clamped * innerHeight, behavior: 'smooth' });
+    };
+
+    addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+        e.preventDefault();
+        jumpTo(activeIdx + 1);
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault();
+        jumpTo(activeIdx - 1);
+      }
+    });
+
+    const target = () => Math.max(0, Math.min(K.length - 1, scrollY / innerHeight));
+
+    // Project a 3D world point onto screen coordinates matching the shader camera
+    function project3D(yPos, rOffset, yaw, pitch, dist, ex, offX, offY) {
+      const ta = [0, 1.5 + ex * 1.2, 0];
+      const ro = [
+        ta[0] + dist * Math.sin(yaw) * Math.cos(pitch),
+        ta[1] + dist * Math.sin(pitch),
+        ta[2] + dist * Math.cos(yaw) * Math.cos(pitch)
+      ];
+      const norm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+      const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+      const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+      const w = norm([ta[0] - ro[0], ta[1] - ro[1], ta[2] - ro[2]]);
+      const u = norm(cross(w, [0, 1, 0]));
+      const v = cross(u, w);
+      const pt = [u[0] * rOffset, yPos, u[2] * rOffset];
+      const rel = [pt[0] - ro[0], pt[1] - ro[1], pt[2] - ro[2]];
+      const z = dot(rel, w);
+      if (z <= 0.1) return null;
+      const uvX = 4.0 * dot(rel, u) / z + offX;
+      const uvY = 4.0 * dot(rel, v) / z + offY;
+      const sx = (uvX * innerHeight + innerWidth) * 0.5;
+      const sy = innerHeight - (uvY * innerHeight + innerHeight) * 0.5;
+      return [sx, sy];
+    }
+
+    function frame(p, tNow, aaSamples) {
+      const i = Math.min(K.length - 2, Math.floor(p)),
+        f = p - i,
+        e = f * f * (3 - 2 * f),
+        A = K[i], B = K[i + 1],
+        L = n => A[n] + (B[n] - A[n]) * e;
+
+      const m = A[0] === B[0] ? A[0] : (e < 0.5 ? A[0] : B[0]);
+      const narrow = innerWidth < 800;
+
+      const dip = A[0] === B[0] ? 0 : Math.pow(1 - Math.abs(e - 0.5) * 2, 3);
+      c.style.opacity = 1 - dip * (A[0] + B[0] === 1 ? 0 : 1);
+
+      const d = L(3) * (narrow ? 1.62 : 1);
+      const ex = m < 2 ? L(4) : 0;
+      const offX = narrow ? 0 : L(5);
+      const offY = narrow ? 0.30 : 0;
+
+      // Subtle living turntable sway + mouse parallax + user drag orbit
+      const idleYaw = window.CAPTURE ? 0 : (Math.sin(tNow * 0.55) * 0.11 + pointerX * 0.07);
+      const idlePitch = window.CAPTURE ? 0 : (Math.sin(tNow * 0.42) * 0.025 - pointerY * 0.04);
+      const yaw = L(1) + orbitYaw + idleYaw;
+      const pitch = Math.max(-0.35, Math.min(1.15, L(2) + orbitPitch + idlePitch));
+
+      AT = [offX, offY - (1.5 + ex * 1.2) * Math.cos(pitch) * 4 / d];
+      P = p;
+      back(window.CAPTURE ? window.TIME : tNow);
+      draw && draw(m, yaw, pitch, d, aaSamples, ex, offX, offY, tNow);
+
+      // Update projected pins in Exploded View (section 1)
+      const pinOpacity = (!narrow && m === 0) ? Math.max(0, Math.min(1, (ex - 0.55) / 0.38)) : 0;
+      pinsWrap.style.opacity = pinOpacity.toFixed(3);
+      if (pinOpacity > 0.02) {
+        pinEls.forEach(el => {
+          const baseY = parseFloat(el.dataset.y);
+          const exMul = parseFloat(el.dataset.ex);
+          const rOff = parseFloat(el.dataset.r || '0.35');
+          const pos = project3D(baseY + ex * exMul, rOff, yaw, pitch, d, ex, offX, offY);
+          if (pos) {
+            el.style.transform = `translate3d(${pos[0].toFixed(1)}px, ${(pos[1] - 12).toFixed(1)}px, 0)`;
+          }
+        });
+      }
+
+      const n = Math.round(p);
+      activeIdx = n;
+      S.forEach((s, j) => s.classList.toggle('on', j === n));
+      dockBtns.forEach((b, j) => b.classList.toggle('active', j === n));
+      secNum.textContent = '0' + (n + 1);
+      shade.style.transform = n % 2 && !narrow ? 'scaleX(-1)' : 'none';
+      bar.style.width = (p / (K.length - 1)) * 100 + '%';
+    }
+
+    let lastScrollVal = -1;
+    function loop() {
+      const t = target();
+      const tNow = performance.now() / 1000;
+      cur += (t - cur) * 0.12;
+      if (Math.abs(t - cur) < 0.0008) cur = t;
+
+      orbitYaw += (targetOrbitYaw - orbitYaw) * 0.14;
+      orbitPitch += (targetOrbitPitch - orbitPitch) * 0.14;
+
+      if (scrollY > innerHeight * 5.55) { requestAnimationFrame(loop); return; }
+      const moving = dragging || Math.abs(t - cur) > 0.004 || Math.abs(targetOrbitYaw - orbitYaw) > 0.004;
+      const aaSamples = moving ? 1 : 2;
+      frame(cur, tNow, aaSamples);
+      lastScrollVal = cur;
+      requestAnimationFrame(loop);
+    }
+
+    if (!window.CAPTURE) loop();
+  </script>
+
+  <script>
+    (() => {
+      const CATS = { lf: 'Levelling Feet', lp: 'Leveling Pad', ll: 'Leg Leveler', sa: 'Stud Anchors', lps: 'Leveling Pads', lm: 'Leveling Mount', ca: 'Chemical Anchor Fastener', ssl: 'SS Leg Leveler', ia: 'Industrial Level Adjuster', av: 'Anti Vibration Mounts', ss: 'SS Stud' };
+      const B = 'https://5.imimg.com/data5/';
+      // [cat, name, price, image path, specs "k:v|k:v", description]
+      const D = [
+        ['lf', 'Adjustable Levelling Feet', 100, 'SELLER/Default/2024/4/407399214/VF/AA/TI/53041041/leveling-feets.jpg', 'Base Diameter:50 mm|Color:Black|Finish:Color Coated|Base Shape:Round|Adjustable:Yes|Packaging:Box|Application:Hardware Fitting', 'Provides stability and support for furniture and equipment. Easily adjusted to uneven surfaces for a level, secure setup.'],
+        ['lf', 'Metal Leveling Feet', 52, 'SELLER/Default/2024/11/465018032/DP/PQ/RH/53041041/leveling-feet.jpeg', 'Pad Material:Stainless Steel|Bolt Size:M10|Load Capacity:Up to 500 kg|Finish:Polished|Color:Silver|Leg Shape:Round|Packaging:Box', 'A high-quality range of metal leveling feet built on vast industrial experience.'],
+        ['lf', 'Stainless Steel Leveling Feet', 100, 'SELLER/Default/2024/11/465010802/NV/WD/WB/53041041/metal-leveller-feet.jpeg', 'Thread Size:M10|Base Diameter:60 mm|Load Capacity:Up to 100 kg|Material:Stainless Steel|Finish:Polished|Color:Silver|Leg Shape:Round', 'Corrosion and wear resistant stainless steel, suited to indoor and outdoor use.'],
+        ['lf', 'Swivel Stud Leveling Feet (Polished)', 140, 'SELLER/Default/2024/11/465018277/JV/WZ/UZ/53041041/swel-leveling-feet.jpeg', 'Base Diameter:More than 50 mm|Length:6.5 Inch|Material:Metal|Finish:Polished|Color:Silver|Design:Fancy', 'Swivel feet for stability and adjustability, giving a secure and level foundation for furniture and equipment.'],
+        ['lf', 'Swivel Stud Leveling Feet (Zinc Plated)', 85, 'SELLER/Default/2024/11/465018769/SF/GD/VS/53041041/swivel-stud-leveling-feet.jpeg', 'Minimum Order:4 Piece|Base Diameter:45 mm|Size:6 Inch|Material:MS|Finish:Zinc Plated|Corrosion Resistance:Yes|Application:Industrial', 'Durable swivel design that aligns easily on uneven surfaces.'],
+        ['lp', 'Mild Steel Leveling Pad', 100, 'SELLER/Default/2025/3/494898184/QQ/NI/YP/53041041/leveling-pads.jpeg', 'Minimum Order:50 Piece|Bolt Size:M24|Size:60 mm|Finish:Powder Coated|Color:Silver and Black|Application:Industrial', 'For injection moulding, CNC machines, HVAC equipment, conveyors, lathes, compressors, pharma, packaging, food and textile machinery.'],
+        ['lp', 'Polished Leveling Pad', 50, 'SELLER/Default/2024/11/465017481/CL/IY/SG/53041041/leveling-pads.jpeg', 'Minimum Order:25 Piece|Bolt Size:M24|Load Capacity:Up to 500 kg|Size:8 Inch|Finish:Polished|Color:Silver', 'Distributes weight, protects floors and keeps balance on uneven surfaces.'],
+        ['lp', 'Industrial Leveling Pad', 50, 'SELLER/Default/2025/3/494897539/DU/HG/OB/53041041/ms-leveling-pad.jpeg', 'Bolt Size:M10|Load Capacity:Up to 500 kg|Size:6 Inch|Pad Material:Stainless Steel|Finish:Polished|Color:Silver, Black', 'A high-quality industrial leveling pad range.'],
+        ['lp', 'Nickel Plated Leveling Pad', 50, 'SELLER/Default/2024/11/465017693/WT/KP/MJ/53041041/product.jpeg', 'Material:Stainless Steel|Bolt Size:M24|Load Capacity:Up to 500 kg|Diameter:45 mm|Finish:Nickel Plated|Color:Black|Application:Fabrication', 'Nickel plating resists corrosion and wear, for indoor and outdoor use.'],
+        ['lp', 'MS Leveling Pad', 100, 'SELLER/Default/2024/11/465018166/WD/UP/OR/53041041/ss-and-ms-leveling-pads.jpeg', 'Minimum Order:50 Piece|Bolt Size:M24|Load Capacity:Up to 500 kg|Pad Diameter:50 mm|Size:100 mm|Vibration Damping:Low|Finish:Polished', 'For assembly tables, machines and conveyors. Spreads weight and minimizes uneven surfaces.'],
+        ['lp', 'MS Level Adjuster', 85, 'SELLER/Default/2024/11/464115431/QQ/PW/TH/53041041/swivel-stud-leveling-feet.jpeg', 'Base Diameter:30 mm|Material:MS, SS, Polyamide|Quantity Per Pack:10|Corrosion Resistance:Yes|Application:Industrial', 'Adjusts the height of equipment feet. A high-mount type to prevent vibration, impact and noise is also available.'],
+        ['lp', 'Round Leveling Pad', 100, 'SELLER/Default/2024/11/465017201/KR/OV/CZ/53041041/leveling-pad.jpeg', 'Pad Material:Stainless Steel|Bolt Size:M24|Mounting:Plain Pad|Shape:Round|Finish:Polished|Application:Conveyors and machines', 'Adjusts a machine to create an even work surface.'],
+        ['lp', 'Nylon Leveling Pad', 75, 'SELLER/Default/2024/11/465018391/ZY/DQ/OV/53041041/ss-and-ms-leveling-pads.jpeg', 'Material:Nylon|Length:5.5 Inch|Finish:Polished|Shape:Round|Color:Silver and Black|Application:Industrial', 'A durable, versatile pad for stability and support.'],
+        ['ll', 'Adjustable Leg Leveler', 100, 'SELLER/Default/2026/2/582670330/WV/ZH/TK/53041041/adjustable-leg-leveler.jpg', 'Minimum Order:50 Piece|Thread Size:M10 (male)|Base Diameter:40 mm|Load Capacity:Up to 100 kg|Height Adjustment:10 to 20 mm|Material:SS, MS|Made In:India', 'For refrigerators, furniture, kitchen cabinets, office tables, retail fixtures, washing machines, racks, shelves and display units.'],
+        ['ll', 'SS Industrial Levelling Pad', 100, 'ANDROID/Default/2025/3/494893773/SE/IH/BL/53041041/product-jpeg.jpg', 'Material:Stainless Steel|Color:Silver|Brand:AARUSH|Application:Industrial use|Made In:India', 'A high-quality stainless steel leveling pad.'],
+        ['ll', 'Mild Steel Leveling Pad (Leg Leveler)', 100, 'ANDROID/Default/2025/3/494895330/KY/GV/XT/53041041/product-jpeg.jpg', 'Material:Mild Steel|Color:Silver|Brand:AARUSH|Made In:India', 'A high-quality mild steel levelling pad.'],
+        ['sa', 'Chemical Anchor Stud', 50, 'SELLER/Default/2024/11/465018465/DQ/YX/KC/53041041/chemical-anchor-stud.jpeg', 'Diameter:24 mm|Size:8 Inch|Material:Stainless Steel|Steel Grade:SS304|Fire Resistance:Yes|Finish:Polished', 'A comprehensive range of chemical anchor studs.'],
+        ['sa', 'Chemical Anchor Studs With Nut & Washer', 60, 'SELLER/Default/2024/11/465017779/NX/KX/LI/53041041/chemical-anchor-studs-with-one-nut-washer.jpeg', 'Stud Diameter:M24|Material:Alloy Steel|Size:8 x 160 mm|Color:Silver|Finish:Polished', 'Engineered for superior performance in construction applications.'],
+        ['sa', 'Carbon Steel Stud Anchor', 65, 'SELLER/Default/2024/11/465019076/NW/GY/GJ/53041041/product-jpeg.jpeg', 'Anchor Size:M10|Length:75 mm|Type:Sleeve Anchor|Diameter:30 mm|Material:Carbon Steel|Application:RCC, Concrete', 'Steel rod threaded at one end, necked down with a permanent clip at the other. Packed with one nut and one washer, with excellent holding values.'],
+        ['lps', 'SS Leveling Pad', 80, 'ANDROID/Default/2025/3/494889798/MQ/CN/PZ/53041041/product-jpeg.jpg', 'Minimum Order:10 Piece|Material:Stainless Steel|Color:Silver|Brand:AARUSH|Made In:India', 'Used to create an even surface for machines.'],
+        ['lps', 'Industrial Polyamide Levelling Pad', 60, 'ANDROID/Default/2025/3/494895571/PW/RV/KH/53041041/product-jpeg.jpg', 'Minimum Order:20 Piece|Bolt Size:M8|Load Capacity:Up to 500 kg|Pad Diameter:25 mm|Pad Thickness:20 mm|Mounting:Stud Type|Material:Nylon, Rubber|Color:Black', 'Polyamide levelling base pad.'],
+        ['lm', 'SS Grouting Levelling Pad', 80, 'ANDROID/Default/2025/3/494891326/ZX/HC/BI/53041041/product-jpeg.jpg', 'Minimum Order:10 Piece|Material:Stainless Steel|M10 to M24:200 kg|Brand:AARUSH|Made In:India', 'Used to create an even surface for machines.'],
+        ['ca', 'Chemical Anchor Fastener', 60, '', 'Pack:Piece', 'Full specifications on request. Call or send an enquiry.'],
+        ['ssl', 'Stainless Steel Leg Leveler', 50, '', 'Material:Stainless Steel', 'Full specifications on request. Call or send an enquiry.'],
+        ['ia', 'Industrial Level Adjuster', 100, '', 'Application:Industrial', 'Full specifications on request. Call or send an enquiry.'],
+        ['av', 'Anti Vibration Mounts · Adjustable Levelling Feet', 60, '', 'Function:Anti-vibration', 'Full specifications on request. Call or send an enquiry.'],
+        ['ss', 'Stainless Steel Stud', 0, '', 'Material:Stainless Steel', 'Price and specifications on request.']
+      ];
+      const P = D.map(([c, n, p, i, s, d], k) => ({ k, c, n, p, i: i ? B + i.replace(/(\.\w+)$/, '-500x500$1') : '', s: s.split('|').map(x => x.split(/:(.+)/).slice(0, 2)), d }));
+      const $ = id => document.getElementById(id);
+      let cat = 'all', term = '', basket = new Set();
+      const ph = '<div class="ph"><svg width="64" height="64" viewBox="0 0 24 24" fill="none"><path d="M12 3v9m-3-7h6m-3 7l-5 3.5h10L12 12zM4 18.5h16a1.5 1.5 0 010 3H4a1.5 1.5 0 010-3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+      const imgTag = (p, cls) => p.i ? `<img src="${p.i}" alt="${p.n}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=document.getElementById('phT').innerHTML">` : ph;
+      const priceTxt = p => p.p ? `₹${p.p} <small>/ piece approx.</small>` : '<small>Get best quote</small>';
+
+      // chips
+      const counts = {}; P.forEach(p => counts[p.c] = (counts[p.c] || 0) + 1);
+      $('chips').innerHTML = `<button class="chip on" data-c="all">All<em>${P.length}</em></button>` + Object.keys(CATS).map(c => `<button class="chip" data-c="${c}">${CATS[c]}<em>${counts[c] || 0}</em></button>`).join('');
+      $('chips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; cat = b.dataset.c; document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); render(); };
+      $('q').oninput = e => { term = e.target.value.trim().toLowerCase(); render(); };
+
+      function render() {
+        const list = P.filter(p => (cat === 'all' || p.c === cat) && (!term || (p.n + ' ' + CATS[p.c] + ' ' + p.s.join(' ') + ' ' + p.d).toLowerCase().includes(term)));
+        $('grid').innerHTML = list.map((p, j) => `<article class="card rv" style="--d:${Math.min(j, 8) * .05}s" data-k="${p.k}" tabindex="0">
+        <div class="pimg">${imgTag(p)}</div><div class="cbody"><div class="ccat">${CATS[p.c]}</div><div class="cname">${p.n}</div>
+        <div class="crow"><span class="price">${priceTxt(p)}</span><button class="add ${basket.has(p.k) ? 'on' : ''}" data-a="${p.k}" aria-label="Add to quote list">${basket.has(p.k) ? '✓' : '+'}</button></div></div></article>`).join('');
+        $('empty').style.display = list.length ? 'none' : 'block';
+        observe();
+      }
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+      const observe = () => document.querySelectorAll('.rv:not(.in)').forEach(el => io.observe(el));
+
+      // 3D tilt
+      $('grid').addEventListener('pointermove', e => {
+        const c = e.target.closest('.card'); if (!c || e.pointerType === 'touch') return;
+        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.style.transitionDelay = '0s'; c.style.transform = `perspective(900px) rotateY(${(x - .5) * 14}deg) rotateX(${(.5 - y) * 14}deg) translateZ(14px)`;
+        c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+      });
+      $('grid').addEventListener('pointerout', e => { const c = e.target.closest('.card'); if (c && !c.contains(e.relatedTarget)) c.style.transform = ''; });
+      $('grid').onclick = e => { const a = e.target.closest('.add'); if (a) { e.stopPropagation(); toggle(+a.dataset.a); return; } const c = e.target.closest('.card'); if (c) openM(+c.dataset.k); };
+      $('grid').onkeydown = e => { if (e.key === 'Enter') { const c = e.target.closest('.card'); if (c) openM(+c.dataset.k); } };
+
+      // basket
+      function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); }
+      function toggle(k) { basket.has(k) ? basket.delete(k) : basket.add(k); $('qn').textContent = basket.size; $('qb').classList.toggle('has', basket.size > 0); render(); if (cur !== null) openM(cur, true); }
+      $('qb').onclick = () => {
+        const txt = 'Enquiry – Aarush Enterprises\n' + [...basket].map(k => '• ' + P[k].n + (P[k].p ? ' (approx ₹' + P[k].p + '/pc)' : '')).join('\n') + '\n\nQuantity / requirement: ';
+        (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast('List copied. Paste it into the enquiry form.'), () => toast('Opening enquiry form'));
+        window.open('https://www.arushenterprises.in/enquiry.html', '_blank', 'noopener');
+      };
+
+      // modal
+      let cur = null;
+      function openM(k, keep) {
+        cur = k; const p = P[k];
+        $('mbox').innerHTML = `<div class="mimg" id="mi">${imgTag(p)}</div><div class="minfo"><div class="ccat">${CATS[p.c]}</div><h3>${p.n}</h3>
+        <div class="price" style="font-size:24px;margin-bottom:14px">${priceTxt(p)}</div><p>${p.d}</p>
+        <table class="tbl">${p.s.map(([a, b]) => `<tr><td>${a}</td><td>${b || ''}</td></tr>`).join('')}</table>
+        <div class="actions"><button class="btn" data-a="${k}">${basket.has(k) ? '✓ In quote list' : 'Add to quote list'}</button><a class="btn btn-ghost" href="tel:08047635117">Call +91 8047635117</a></div></div>`;
+        $('md').classList.add('open'); if (!keep) document.body.style.overflow = 'hidden';
+      }
+      const closeM = () => { $('md').classList.remove('open'); document.body.style.overflow = ''; cur = null; };
+      $('mx').onclick = closeM; $('md').onclick = e => { if (e.target === $('md')) closeM(); else { const a = e.target.closest('[data-a]'); if (a) toggle(+a.dataset.a); } };
+      $('md').addEventListener('pointermove', e => { const i = e.target.closest('#mi img'); if (!i) return; const r = i.getBoundingClientRect(); i.style.transform = `perspective(700px) rotateY(${((e.clientX - r.left) / r.width - .5) * 22}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 22}deg)`; });
+      addEventListener('keydown', e => { if ($('md').classList.contains('open')) { if (e.key === 'Escape') closeM(); if (e.key === 'ArrowRight') openM((cur + 1) % P.length, true); if (e.key === 'ArrowLeft') openM((cur + P.length - 1) % P.length, true); e.stopImmediatePropagation(); } }, true);
+
+      // applications marquee
+      const apps = ['Injection Moulding', 'CNC Machines', 'HVAC Equipment', 'Conveyors', 'Lathe Machines', 'Compressors', 'Pharma Equipment', 'Packaging Machines', 'Food Machinery', 'Textile Machines', 'Refrigerators', 'Kitchen Cabinets', 'Office Tables', 'Washing Machines', 'Racks & Shelves', 'Display Units'];
+      $('mq').innerHTML = [...apps, ...apps].map(a => `<span>${a}</span>`).join('');
+
+      // scroll state: hide fixed 3D stage once past the hero
+      const tick = () => {
+        const past = scrollY > innerHeight * 5.55; document.body.classList.toggle('past', past);
+        if (past) $('bar').style.width = Math.min(100, scrollY / (document.documentElement.scrollHeight - innerHeight) * 100) + '%';
+      };
+      addEventListener('scroll', tick, { passive: true }); tick();
+      window.showCatalog = () => $('catalog').scrollIntoView({ behavior: 'smooth' });
+      render();
+    })();
+  </script>
+</body>
+
+</html>
