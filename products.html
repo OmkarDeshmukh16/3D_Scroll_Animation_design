@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Products — The Range | Aarush Enterprises, Pune</title>
+  <meta name="description"
+    content="Interactive 3D showcase and catalog of levelling feet, leveling pads, leg levelers, chemical anchor studs, and anti-vibration mounts from Aarush Enterprises, Pune.">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%23070a0f'/%3E%3Cpath d='M12 3v9m-3-7h6m-3 7l-5 3.5h10L12 12zM4 18.5h16a1.5 1.5 0 010 3H4a1.5 1.5 0 010-3z' stroke='%23ff7a1a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="./data/products.json" as="fetch" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet">
+  </noscript>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/products.css">
+</head>
+
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div id="shade" aria-hidden="true"></div>
+  <canvas id="c" aria-label="Interactive 3D product stage — drag to rotate"></canvas>
+  <div id="bar" aria-hidden="true"></div>
+
+  <div id="webglFallback" role="status">
+    <strong>3D stage unavailable in this browser.</strong> You can still browse all 5 chapters, inspect product specs,
+    and explore the full catalog below.
+  </div>
+
+  <div id="pins" aria-label="Featured products in current chapter"></div>
+
+  <header>
+    <a class="brand" href="./index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3v9m-3-7h6m-3 7l-5 3.5h10L12 12zM4 18.5h16a1.5 1.5 0 010 3H4a1.5 1.5 0 010-3z" stroke="#ff7a1a"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <b class="logo">AARUSH<i>.</i> ENTERPRISES</b>
+    </a>
+    <div class="header-right">
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a href="#tour" aria-current="page">The Range</a>
+        <a href="#explorer">Explorer</a>
+        <a href="./index.html#contact">Contact</a>
+      </nav>
+      <div class="hud-pill sec-counter" aria-live="polite"><strong id="secNum">01</strong> / 05</div>
+      <button type="button" class="hud-pill orbit-hint" id="orbitBtn"
+        title="Drag anywhere on the 3D view to rotate, or click to reset angle">
+        <span class="orbit-dot"></span><span id="orbitTxt">Drag 3D</span>
+      </button>
+      <a class="btn" href="tel:08047635117"><span class="call-prefix">Call </span>+91 8047635117</a>
+    </div>
+  </header>
+
+  <nav id="rail" aria-label="Chapter progress">
+    <div class="rail-track" aria-hidden="true">
+      <div class="rail-fill" id="railFill"></div>
+    </div>
+  </nav>
+
+  <!-- ACT 1: Scroll-driven 3D Tour (5 chapters) -->
+  <div id="tour" aria-label="Interactive 3D Product Range Tour"></div>
+
+  <nav id="dock" aria-label="Chapter navigation"></nav>
+  <div id="note">Interactive 3D · Drag model to inspect · Hover pins for specs</div>
+
+  <!-- ACT 2 & Footer -->
+  <main id="rest">
+    <div class="wrap">
+      <div class="blk" id="explorer">
+        <div class="sec-head rv in">
+          <div class="eyebrow"><span class="pulse"></span><small>THE FULL CATALOG · 11 CATEGORIES · 27 PRODUCTS</small>
+          </div>
+          <h2>Explore every<br>part <i>up close.</i></h2>
+          <p>Filter by category, material, thread size, or load capacity. Approximate per-piece pricing from Aarush
+            Enterprises, Pune.</p>
+        </div>
+        <div id="explorerMount"></div>
+      </div>
+
+      <section class="sr-only" id="seo-catalog" aria-label="Full catalog text index"></section>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <div>© Aarush Enterprises · Datta Nagar, Pune 411046 · <a href="tel:08047635117">+91 8047635117</a></div>
+        <div>
+          <a href="./index.html">Homepage</a>
+          <a href="https://www.arushenterprises.in/our-products.html" target="_blank" rel="noopener">All products</a>
+          <a href="https://www.arushenterprises.in/profile.html" target="_blank" rel="noopener">Company profile</a>
+          <a href="https://www.arushenterprises.in/enquiry.html" target="_blank" rel="noopener">Enquiry</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Compare Tray & Side-by-Side Modal -->
+  <div id="compareTray" hidden aria-label="Product comparison tray"></div>
+  <div id="compareMd" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+    <div class="cmp-box" id="compareBox"></div>
+  </div>
+  <button class="cmp-close" id="compareClose" type="button" aria-label="Close comparison">×</button>
+
+  <!-- ACT 3: Product Detail Overlay -->
+  <div id="md" role="dialog" aria-modal="true" aria-labelledby="mdTitle">
+    <div class="mbox" id="mbox"></div>
+  </div>
+  <button class="mx" id="mx" type="button" aria-label="Close product detail">×</button>
+
+  <button id="qb" type="button"><span id="qn">0</span> in quote list · Send →</button>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    if (location.protocol === 'file:') {
+      const fb = document.getElementById('webglFallback');
+      if (fb) {
+        fb.style.display = 'block';
+        fb.innerHTML = '<strong>Opened via file://</strong><br>ES modules and <code>products.json</code> require HTTP. Run <code>python -m http.server 8080</code> or <code>npx serve .</code> in this folder and open <code>http://localhost:8080/products.html</code>.';
+      }
+    }
+  </script>
+
+  <script type="module">
+    import { loadCatalog } from './js/catalog-data.js';
+    import { createWebGLEngine } from './js/webgl-engine.js';
+    import { createQuoteStore } from './js/quote.js';
+    import { initTour } from './js/tour.js';
+    import { initExplorer } from './js/explorer.js';
+    import { initDetailModal } from './js/detail.js';
+
+    async function boot() {
+      const catalog = await loadCatalog();
+      const stageCanvas = document.getElementById('c');
+      const bgCanvas = document.getElementById('bg');
+      const quoteStore = createQuoteStore(catalog);
+
+      let explorerCtrl = null;
+      let detailCtrl = null;
+      let tourCtrl = null;
+
+      const openProduct = (productId) => {
+        detailCtrl?.openById(productId);
+      };
+
+      const jumpExplorer = (catId) => {
+        if (catId && explorerCtrl) explorerCtrl.filterCategory(catId);
+        document.getElementById('explorer')?.scrollIntoView({ behavior: 'smooth' });
+      };
+
+      // Defer WebGL shader compile until after first paint so FCP/LCP stay fast
+      await new Promise(r => requestAnimationFrame(() => r()));
+      const engine = createWebGLEngine(stageCanvas, bgCanvas);
+
+      tourCtrl = initTour({
+        catalog,
+        engine,
+        onOpenProduct: openProduct,
+        onJumpExplorer: jumpExplorer
+      });
+
+      explorerCtrl = initExplorer({
+        catalog,
+        quoteStore,
+        onOpenProduct: openProduct
+      });
+
+      detailCtrl = initDetailModal({
+        catalog,
+        engine,
+        quoteStore,
+        tourCtrl
+      });
+    }
+
+    boot().catch(err => {
+      console.error('Boot error:', err);
+      const fb = document.getElementById('webglFallback');
+      if (fb) {
+        fb.style.display = 'block';
+        fb.textContent = 'Could not load catalog data. Serve this directory over HTTP (e.g. npx serve .).';
+      }
+    });
+  </script>
+</body>
+
+</html>
