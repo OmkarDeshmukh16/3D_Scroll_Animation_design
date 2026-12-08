@@ -1,5 +1,10 @@
 {
   "cleanUrls": true,
+  "functions": {
+    "api/enquiry.js": {
+      "includeFiles": "data/products.json"
+    }
+  },
   "headers": [
     {
       "source": "/(.*)",

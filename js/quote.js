@@ -76,7 +76,11 @@ export function createQuoteStore(catalog) {
     } else {
       showToast('Opening enquiry form…');
     }
-    window.open(catalog.meta.enquiryUrl, '_blank', 'noopener');
+    if (catalog.meta.enquiryUrl.startsWith('http')) {
+      window.open(catalog.meta.enquiryUrl, '_blank', 'noopener');
+    } else {
+      window.location.href = catalog.meta.enquiryUrl;
+    }
   }
 
   if (qb) {

@@ -473,6 +473,12 @@ export function createWebGLEngine(stageCanvas, bgCanvas) {
     resize,
     getScale: () => currentScale,
     renderStage: params => stageDraw && stageDraw(params),
+    clearStage: () => {
+      if (!stageCtx) return;
+      stageCtx.disable(stageCtx.SCISSOR_TEST);
+      stageCtx.clearColor(0, 0, 0, 0);
+      stageCtx.clear(stageCtx.COLOR_BUFFER_BIT);
+    },
     renderBg: (atX, atY, p, time) => bgDraw && bgDraw(atX, atY, p, time),
     project3D
   };

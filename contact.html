@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact &amp; Enquiry — Aarush Enterprises, Pune</title>
+  <meta name="description"
+    content="Send a product enquiry or request approximate pricing for levelling feet, leveling pads, leg levelers, and anchor studs from Aarush Enterprises, Pune.">
+  <meta property="og:title" content="Contact &amp; Enquiry — Aarush Enterprises, Pune">
+  <meta property="og:description"
+    content="Tell us what you need. Direct factory enquiry for levelling feet, anti-vibration pads, and chemical anchor studs in Pune, India.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%23070a0f'/%3E%3Cpath d='M12 3v9m-3-7h6m-3 7l-5 3.5h10L12 12zM4 18.5h16a1.5 1.5 0 010 3H4a1.5 1.5 0 010-3z' stroke='%23ff7a1a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="./data/products.json" as="fetch" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet">
+  </noscript>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/contact.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Aarush Enterprises",
+      "telephone": "+91-8047635117",
+      "vatID": "27CYHPM6930L1ZV",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Sr.No.43, Land No.3, Opposite Kelkar Auto., Datta Nagar, Katraj Post Office",
+        "addressLocality": "Pune",
+        "postalCode": "411046",
+        "addressRegion": "Maharashtra",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 18.49318,
+        "longitude": 73.92938
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <canvas id="c" aria-hidden="true"></canvas>
+
+  <header class="solid-hdr">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3v9m-3-7h6m-3 7l-5 3.5h10L12 12zM4 18.5h16a1.5 1.5 0 010 3H4a1.5 1.5 0 010-3z" stroke="#ff7a1a"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <b class="logo">AARUSH<i>.</i> ENTERPRISES</b>
+    </a>
+    <div class="header-right">
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a href="./products.html">The Range</a>
+        <a href="./products.html#explorer">Explorer</a>
+        <a href="./contact.html" aria-current="page">Contact</a>
+      </nav>
+      <a class="btn" href="tel:08047635117"><span class="call-prefix">Call </span>+91 8047635117</a>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="wrap">
+      <div id="webglFallback" role="status">
+        <strong>3D preview unavailable in this browser.</strong> The enquiry form below works normally without 3D.
+      </div>
+
+      <div class="contact-grid">
+        <!-- LEFT: Live 3D Stage + Process + Company Details -->
+        <div class="left-col">
+          <section class="stage-card" aria-label="Interactive 3D product preview">
+            <div class="stage-top">
+              <div class="stage-model-tag">
+                <span class="dot" aria-hidden="true"></span>
+                <span id="stageModelName">Levelling Foot · Interactive 3D</span>
+              </div>
+              <button type="button" class="mini-pill" id="stageResetBtn">Reset 3D</button>
+            </div>
+            <div class="stage-slot" id="contactStageSlot" aria-label="Drag to rotate 3D model">
+              <div class="pallet-hud" id="palletHud" hidden aria-live="polite">
+                <div class="pallet-blocks" id="palletBlocks" aria-hidden="true"></div>
+                <div class="pallet-text">
+                  <strong id="palletCount">0 pcs</strong>
+                  <span>Enquiry quantity</span>
+                </div>
+              </div>
+              <div class="level-hud" id="levelHud" aria-live="polite">
+                <div class="level-tube" aria-hidden="true">
+                  <div class="level-bubble" id="levelBubble"></div>
+                </div>
+                <span id="levelTxt">Drag to inspect</span>
+              </div>
+            </div>
+            <div class="stage-foot">
+              <span>Model swaps with your product selection</span>
+              <span id="stageStatusTxt">Active</span>
+            </div>
+          </section>
+
+          <section class="glass-card rv in" aria-label="What happens next">
+            <div class="eyebrow" style="margin-bottom:12px"><span class="pulse"></span><small>WHAT HAPPENS NEXT</small>
+            </div>
+            <div class="next-strip">
+              <div class="next-step">
+                <span class="next-num">01</span>
+                <strong>You send the enquiry</strong>
+                <p>Select parts and share your requirement or quantities.</p>
+              </div>
+              <div class="next-step">
+                <span class="next-num">02</span>
+                <strong>We reply with the price</strong>
+                <p>We send you the price immediately by call or email.</p>
+              </div>
+              <div class="next-step">
+                <span class="next-num">03</span>
+                <strong>Dispatch by road</strong>
+                <p>Shipment by road. Payment via cash, cheque, credit card or bank transfer.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="glass-card contact-card rv in" aria-label="Aarush Enterprises Pune contact details">
+            <span class="mono-label">DIRECT CONTACT · PUNE</span>
+            <a class="contact-phone" href="tel:08047635117">+91 8047635117</a>
+            <div class="contact-meta">Mangesh Mudgekar (Manager) · 93% call response rate</div>
+            <div class="addr-box">
+              <strong>Aarush Enterprises</strong><br>
+              Sr.No.43, Land No.3, Opposite Kelkar Auto., Datta Nagar, Katraj Post Office, Pune 411046, Maharashtra,
+              India
+            </div>
+            <div class="trust-pills">
+              <span>GST: 27CYHPM6930L1ZV</span>
+              <span>TrustSEAL Verified</span>
+              <span>Shipment by Road</span>
+            </div>
+            <div class="actions">
+              <a class="btn btn-ghost" href="https://maps.google.com?q=18.49318000,73.92938000" target="_blank"
+                rel="noopener">Get Directions →</a>
+              <a class="btn btn-ghost" href="./products.html">Browse The Range</a>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT: Enquiry Form -->
+        <section class="form-card" aria-labelledby="enquiryHeading">
+          <div class="eyebrow"><span class="pulse"></span><small>SEND ENQUIRY</small></div>
+          <h1 id="enquiryHeading">Tell us what<br>you <i>need.</i></h1>
+          <p class="form-lead">We send you the price immediately. Select the products you need or describe your
+            requirement below.</p>
+
+          <div id="formAlert" class="form-alert" role="alert" aria-live="polite" hidden></div>
+
+          <form id="enquiryForm" class="enquiry-form" novalidate>
+            <div class="row-title-name">
+              <div class="fld">
+                <label for="fTitle">Title</label>
+                <select id="fTitle" name="title" autocomplete="honorific-prefix">
+                  <option value="">—</option>
+                  <option value="Mr">Mr</option>
+                  <option value="Ms">Ms</option>
+                  <option value="Mrs">Mrs</option>
+                  <option value="Dr">Dr</option>
+                </select>
+              </div>
+              <div class="fld">
+                <label for="fName">Your Name</label>
+                <input id="fName" name="name" type="text" autocomplete="name" maxlength="100"
+                  placeholder="Optional full name">
+                <span class="fld-err" id="errName"></span>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="fld">
+                <label for="fMobile">Mobile Number <span class="req-star" aria-hidden="true">*</span></label>
+                <input id="fMobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" required
+                  placeholder="+91 98XXXXXXXX" aria-describedby="errMobile">
+                <span class="fld-err" id="errMobile"></span>
+              </div>
+              <div class="fld">
+                <label for="fEmail">Email <small style="letter-spacing:0;text-transform:none">(optional)</small></label>
+                <input id="fEmail" name="email" type="email" autocomplete="email" placeholder="name@company.com"
+                  aria-describedby="errEmail">
+                <span class="fld-err" id="errEmail"></span>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="fld">
+                <label for="fCompany">Company <small
+                    style="letter-spacing:0;text-transform:none">(optional)</small></label>
+                <input id="fCompany" name="company" type="text" autocomplete="organization"
+                  placeholder="Company / workshop name">
+              </div>
+              <div class="fld">
+                <label for="fCity">City <small style="letter-spacing:0;text-transform:none">(optional)</small></label>
+                <input id="fCity" name="city" type="text" autocomplete="address-level2" placeholder="e.g. Pune">
+              </div>
+            </div>
+
+            <!-- Multi-select Products -->
+            <div class="fld">
+              <span class="fld-label" id="prodPickerLabel">I'm interested in <small
+                  style="letter-spacing:0;text-transform:none">(optional · pre-filled from quote list)</small></span>
+              <div class="picker-box" role="group" aria-labelledby="prodPickerLabel">
+                <div class="selected-chips" id="selectedChips" aria-live="polite"></div>
+                <div class="picker-search-row">
+                  <input id="prodSearch" type="search" placeholder="Search 27 products across 11 categories…"
+                    aria-label="Search products to add to enquiry">
+                  <button type="button" class="btn btn-ghost picker-toggle" id="pickerToggle" aria-expanded="false"
+                    aria-controls="pickerDropdown">Browse all</button>
+                </div>
+                <div class="picker-dropdown" id="pickerDropdown" hidden role="listbox"
+                  aria-label="Products grouped by category"></div>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="fld">
+                <label for="fApp">Application <small
+                    style="letter-spacing:0;text-transform:none">(optional)</small></label>
+                <select id="fApp" name="application">
+                  <option value="">Select application (optional)</option>
+                  <option value="Furniture">Furniture</option>
+                  <option value="Refrigerator">Refrigerator</option>
+                  <option value="CNC Machine">CNC Machine</option>
+                  <option value="Conveyor">Conveyor</option>
+                  <option value="HVAC">HVAC</option>
+                  <option value="Pharma Equipment">Pharma Equipment</option>
+                  <option value="Packaging Machine">Packaging Machine</option>
+                  <option value="Food Machinery">Food Machinery</option>
+                  <option value="Textile Machine">Textile Machine</option>
+                  <option value="Concrete Anchoring">Concrete Anchoring</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="fld">
+                <span class="fld-label" id="prefContactLabel">Preferred Contact</span>
+                <div class="radio-row" role="radiogroup" aria-labelledby="prefContactLabel">
+                  <label class="radio-pill">
+                    <input type="radio" name="preferredContact" value="Call" checked>
+                    <span>Call</span>
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="preferredContact" value="Email">
+                    <span>Email</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="fld">
+              <label for="fReq">Kindly describe your requirement <span class="req-star"
+                  aria-hidden="true">*</span></label>
+              <textarea id="fReq" name="requirement" required minlength="10" maxlength="1000"
+                placeholder="Thread size (M8/M10/M24), material (SS/MS/Nylon), load capacity, or delivery city…"
+                aria-describedby="reqCounter errReq"></textarea>
+              <div class="req-meta">
+                <span>Minimum 10 characters</span>
+                <span id="reqCounter">0 / 1000</span>
+              </div>
+              <span class="fld-err" id="errReq"></span>
+            </div>
+
+            <!-- Honeypot field (hidden from assistive tech and users) -->
+            <div class="hp-wrap" aria-hidden="true">
+              <label for="fWebsite">Website</label>
+              <input id="fWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <!-- Optional Cloudflare Turnstile widget slot (see README.md) -->
+            <div id="turnstileSlot"></div>
+
+            <p class="consent-note">We will use these details only to reply to your enquiry.</p>
+
+            <div class="submit-row">
+              <button type="submit" class="btn submit-btn" id="submitBtn">Send Enquiry →</button>
+              <button type="button" class="btn btn-ghost" id="copyInlineBtn">Copy my enquiry</button>
+            </div>
+          </form>
+
+          <!-- Success Panel -->
+          <div class="success-panel" id="successPanel" hidden role="status" aria-live="polite" tabindex="-1">
+            <span class="mono-label">ENQUIRY SENT</span>
+            <h2>Thank you. We received your enquiry.</h2>
+            <div class="success-ref" id="successRef"></div>
+            <div class="success-summary" id="successSummary"></div>
+            <div class="actions">
+              <button type="button" class="btn" id="newEnquiryBtn">Send another enquiry</button>
+              <a class="btn btn-ghost" href="./products.html">Explore The Range</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <div>© Aarush Enterprises · Datta Nagar, Pune 411046 · <a href="tel:08047635117">+91 8047635117</a></div>
+        <div>
+          <a href="./index.html">Homepage</a>
+          <a href="./products.html">The Range</a>
+          <a href="https://www.arushenterprises.in/our-products.html" target="_blank" rel="noopener">All products</a>
+          <a href="https://www.arushenterprises.in/profile.html" target="_blank" rel="noopener">Company profile</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    if (location.protocol === 'file:') {
+      const fb = document.getElementById('webglFallback');
+      if (fb) {
+        fb.style.display = 'block';
+        fb.innerHTML = '<strong>Opened via file://</strong><br>ES modules and <code>products.json</code> require HTTP. Run <code>python -m http.server 8080</code> or <code>npx vercel dev</code> in this folder.';
+      }
+    }
+  </script>
+
+  <script type="module">
+    import { loadCatalog } from './js/catalog-data.js';
+    import { createWebGLEngine } from './js/webgl-engine.js';
+    import { initContactStage } from './js/contact-stage.js';
+    import { initContactForm } from './js/contact.js';
+
+    async function boot() {
+      const catalog = await loadCatalog({ skipSEO: true });
+      await new Promise(r => requestAnimationFrame(() => r()));
+      const engine = createWebGLEngine(
+        document.getElementById('c'),
+        document.getElementById('bg')
+      );
+      const stageCtrl = initContactStage({ engine });
+      initContactForm({ catalog, stageCtrl });
+    }
+
+    boot().catch(() => {
+      const alertEl = document.getElementById('formAlert');
+      if (alertEl) {
+        alertEl.hidden = false;
+        alertEl.className = 'form-alert error';
+        alertEl.textContent = 'Could not load product list. You can still submit a general enquiry or call +91 8047635117.';
+      }
+    });
+  </script>
+</body>
+
+</html>

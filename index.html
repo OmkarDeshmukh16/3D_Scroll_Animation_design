@@ -1366,7 +1366,7 @@
       <b class="logo">AARUSH<i>.</i> ENTERPRISES</b>
     </a>
     <div class="header-right">
-      <nav class="topnav"><a href="./products.html">The Range</a><a href="#catalog">Products</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <nav class="topnav"><a href="./products.html">The Range</a><a href="#catalog">Products</a><a href="#about">About</a><a href="./contact.html">Contact</a></nav>
       <div class="hud-pill sec-counter"><strong id="secNum">01</strong> / 06</div>
       <button type="button" class="hud-pill orbit-hint" id="orbitBtn"
         title="Drag anywhere on the 3D view to rotate, or click to reset angle">
@@ -1570,8 +1570,7 @@
             <a class="big" href="tel:08047635117">+91 8047635117</a>
             <div style="color:var(--muted);font-size:13px;margin-bottom:22px">Mangesh Mudgekar (Manager) · 93% call
               response rate</div>
-            <div class="actions"><a class="btn" href="https://www.arushenterprises.in/enquiry.html" target="_blank"
-                rel="noopener">Send Enquiry →</a><a class="btn btn-ghost"
+            <div class="actions"><a class="btn" href="./contact.html">Send Enquiry →</a><a class="btn btn-ghost"
                 href="https://maps.google.com?q=18.49318000,73.92938000" target="_blank" rel="noopener">Get
                 Directions</a></div>
           </div>
@@ -2275,7 +2274,7 @@
       $('qb').onclick = () => {
         const txt = 'Enquiry – Aarush Enterprises\n' + [...basket].map(k => '• ' + P[k].n + (P[k].p ? ' (approx ₹' + P[k].p + '/pc)' : '')).join('\n') + '\n\nQuantity / requirement: ';
         (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast('List copied. Paste it into the enquiry form.'), () => toast('Opening enquiry form'));
-        window.open('https://www.arushenterprises.in/enquiry.html', '_blank', 'noopener');
+        window.location.href = './contact.html';
       };
 
       // modal

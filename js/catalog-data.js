@@ -1,6 +1,6 @@
 // Loads ./data/products.json, computes chapter summaries, and builds SEO semantic list + JSON-LD
 
-export async function loadCatalog() {
+export async function loadCatalog({ skipSEO = false } = {}) {
   const res = await fetch('./data/products.json');
   if (!res.ok) throw new Error(`Failed to load catalog (${res.status})`);
   const data = await res.json();
@@ -40,7 +40,9 @@ export async function loadCatalog() {
     categoryCounts[p.categoryId] = (categoryCounts[p.categoryId] || 0) + 1;
   });
 
-  injectSEO(data._meta, data.categories, products);
+  if (!skipSEO) {
+    injectSEO(data._meta, data.categories, products);
+  }
 
   return {
     meta: data._meta,
