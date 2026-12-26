@@ -43,10 +43,10 @@
     </a>
     <div class="header-right">
       <nav class="topnav" aria-label="Main navigation">
-        <a href="./products.html">The Range</a>
-        <a href="#catalog">Products</a>
-        <a href="#about">About</a>
-        <a href="./contact.html">Contact</a>
+        <a href="#stage" aria-current="page">Home</a>
+        <a href="./all-products.html">All Products</a>
+        <a href="./about.html">About Us</a>
+        <a href="./contact.html">Contact Us</a>
       </nav>
       <a class="btn" href="./contact.html">Get a Quote</a>
     </div>
@@ -54,14 +54,14 @@
 
   <section class="stage pre" id="stage" aria-label="Aarush Enterprises Product Range Selector">
     <nav class="hero-nav-pill px" data-d="6" aria-label="Homepage sections">
-      <a class="primary-jump" href="#catalog">Full Catalog ↓</a>
-      <a href="#about">About Us</a>
-      <a href="#contact">Contact</a>
-      <a href="./products.html">3D Tour</a>
+      <a class="primary-jump" href="#featured">Featured ↓</a>
+      <a href="./all-products.html">All Products</a>
+      <a href="./about.html">About Us</a>
+      <a href="./contact.html">Contact Us</a>
     </nav>
-    <!-- 1. Account Block (hexagon links to full catalog) -->
+    <!-- 1. Account Block (hexagon links to All Products) -->
     <div class="acct tl px" data-d="8">
-      <a class="acct-hex" href="./products.html" aria-label="Browse all 27 Aarush Enterprises products">
+      <a class="acct-hex" href="./all-products.html" aria-label="Browse all 27 Aarush Enterprises products">
         <div class="hex-box">
           <svg class="hx" aria-hidden="true"><use href="#hexS" /></svg>
           <div class="hex-in">
@@ -241,120 +241,42 @@
     </div>
   </section>
 
-  <!-- Below-the-hero sections preserved from earlier homepage -->
+  <!-- Below-the-hero compact Homepage showcase (6 featured products + gateways to separate pages) -->
   <main id="rest">
     <div class="wrap">
-      <div class="blk" id="catalog">
+      <div class="blk" id="featured">
         <div class="sec-head rv">
-          <div class="eyebrow"><span class="pulse"></span><small>THE FULL RANGE</small></div>
-          <h2>Pick a part.<br>See it <i>up close.</i></h2>
-          <p>Every product Aarush Enterprises supplies, with specifications and approximate prices from our price list.
-            Tilt the cards, open one for details, and add what you need to your quote list.</p>
-        </div>
-        <div class="tools">
-          <div class="chips" id="chips"></div>
-          <input id="q" type="search" placeholder="Search products, M10, nylon…" aria-label="Search products">
+          <div class="eyebrow"><span class="pulse"></span><small>FEATURED SELECTION · 6 ESSENTIALS</small></div>
+          <h2>Popular parts.<br>See them <i>up close.</i></h2>
+          <p>A focused look at our bestselling levelling feet, pads, chemical anchor studs, and mounts. Browse all 27 items with filters and side-by-side comparison on the All Products page.</p>
         </div>
         <div id="grid"></div>
-        <div id="empty">No products match. Try another word or category.</div>
+        <div class="featured-cta-row rv">
+          <a class="btn" href="./all-products.html">View All 27 Products →</a>
+          <a class="btn btn-ghost" href="./contact.html">Request Custom Quote</a>
+        </div>
       </div>
 
-      <div class="blk" id="about">
-        <div class="two">
-          <div class="rv">
+      <div class="blk gateway-blk">
+        <div class="gateway-two">
+          <article class="gateway-card rv">
             <div class="eyebrow"><span class="pulse"></span><small>ABOUT US</small></div>
             <h2>Pune made.<br>Trusted <i>since 2016.</i></h2>
-            <p>Established in 2016 at Pune, Maharashtra, Aarush Enterprises is a sole proprietorship firm. Our products
-              are widely acclaimed among our clientele for their designs, quality and reliability, and we maintain
-              timelines and quality while offering cost-effective solutions and timely shipment of every order.</p>
-            <div class="strip" style="grid-template-columns:repeat(2,1fr)">
-              <div class="stat"><b>2016</b><span>Established, Pune</span></div>
-              <div class="stat"><b>93%</b><span>Call response rate</span></div>
-              <div class="stat"><b>≤ 10</b><span>Team members</span></div>
-              <div class="stat"><b>₹40L–1.5Cr</b><span>Annual turnover</span></div>
-            </div>
-          </div>
-          <div class="rv" style="--d:.12s">
-            <small class="sub-label">WHY US</small>
-            <ul class="why">
-              <li>Reliable range of products</li>
-              <li>Well managed services</li>
-              <li>Experienced professionals</li>
-              <li>Strict quality standards</li>
-              <li>Timely delivery</li>
-              <li>Strong vendor base</li>
-              <li>Wide distribution network</li>
-              <li>Huge warehouse</li>
-              <li>Customized packaging</li>
-              <li>Competitive pricing</li>
-            </ul>
-            <div class="fact" style="margin-top:22px">
-              <table class="tbl" style="margin:0">
-                <tr>
-                  <td>Business</td>
-                  <td>Trader – Retailer · Retail, Wholesale, Services</td>
-                </tr>
-                <tr>
-                  <td>Proprietor</td>
-                  <td>Savita Kummanna Mutgekar</td>
-                </tr>
-                <tr>
-                  <td>GST No.</td>
-                  <td>27CYHPM6930L1ZV (since 09-07-2017)</td>
-                </tr>
-                <tr>
-                  <td>Payment</td>
-                  <td>Cash, Cheque, Credit Card, Bank Transfer</td>
-                </tr>
-                <tr>
-                  <td>Shipment</td>
-                  <td>By road</td>
-                </tr>
-                <tr>
-                  <td>Banker</td>
-                  <td>Janaseva Sahakari Bank Ltd</td>
-                </tr>
-              </table>
-            </div>
-          </div>
-        </div>
-        <div class="marq">
-          <div class="mtrack" id="mq"></div>
-        </div>
-      </div>
-
-      <div class="blk" id="contact">
-        <div class="two">
-          <div class="ccard rv">
-            <div class="eyebrow"><span class="pulse"></span><small>GET THE PRICE FAST</small></div>
-            <h2>Tell us what<br>you <i>need.</i></h2>
-            <p>We send you the price immediately. Add products to your quote list above, or call us directly.</p>
-            <a class="big" href="tel:08047635117">+91 8047635117</a>
-            <div class="ccard-meta">Mangesh Mudgekar (Manager) · 93% call response rate</div>
+            <p>Sole proprietorship firm in Datta Nagar, Pune supplying machinery levelling feet, pads, and anchor studs across India. TrustSEAL Verified · GST Registered.</p>
             <div class="actions">
-              <a class="btn" href="./contact.html">Send Enquiry →</a>
-              <a class="btn btn-ghost" href="https://maps.google.com?q=18.49318000,73.92938000" target="_blank" rel="noopener">Get Directions</a>
+              <a class="btn" href="./about.html">About Aarush Enterprises →</a>
             </div>
-          </div>
-          <div class="rv" style="--d:.12s">
-            <small class="sub-label">VISIT US</small>
-            <div class="fact">
-              <table class="tbl" style="margin:0">
-                <tr>
-                  <td>Address</td>
-                  <td>Sr.No.43, Land No.3, Opposite Kelkar Auto., Datta Nagar, Katraj Post Office, Pune – 411046, Maharashtra</td>
-                </tr>
-                <tr>
-                  <td>Verified</td>
-                  <td>TrustSEAL Verified · Payment Protected</td>
-                </tr>
-                <tr>
-                  <td>GST No.</td>
-                  <td>27CYHPM6930L1ZV</td>
-                </tr>
-              </table>
+          </article>
+
+          <article class="gateway-card rv" style="--d:.08s">
+            <div class="eyebrow"><span class="pulse"></span><small>CONTACT US</small></div>
+            <h2>Tell us what<br>you <i>need.</i></h2>
+            <p>Direct factory pricing sent promptly. Call <strong>+91 8047635117</strong> (Mangesh Mudgekar · 93% response rate) or send an online enquiry.</p>
+            <div class="actions">
+              <a class="btn" href="./contact.html">Contact Us →</a>
+              <a class="btn btn-ghost" href="tel:08047635117">Call +91 8047635117</a>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </div>
@@ -363,12 +285,10 @@
       <div class="wrap">
         <div>© Aarush Enterprises · Datta Nagar, Pune 411046 · <a href="tel:08047635117">+91 8047635117</a></div>
         <div>
-          <a href="./products.html">3D Range Tour</a>
-          <a href="./contact.html">Enquiry</a>
-          <a href="https://www.arushenterprises.in/our-products.html" target="_blank" rel="noopener">All products</a>
-          <a href="https://www.arushenterprises.in/profile.html" target="_blank" rel="noopener">Company profile</a>
-          <a href="https://www.arushenterprises.in/testimonial.html" target="_blank" rel="noopener">Testimonials</a>
-          <a href="https://www.arushenterprises.in/photos.html" target="_blank" rel="noopener">Photos</a>
+          <a href="#stage">Home</a>
+          <a href="./all-products.html">All Products</a>
+          <a href="./about.html">About Us</a>
+          <a href="./contact.html">Contact Us</a>
         </div>
       </div>
     </footer>
@@ -405,7 +325,7 @@
         <button type="button" class="spec-btn primary" id="specAddQuote">Add to quote</button>
         <a class="spec-btn" href="tel:08047635117">Call +91 8047635117</a>
         <a class="spec-btn" href="./contact.html">Send enquiry</a>
-        <a class="spec-btn" href="./products.html">All 27 products</a>
+        <a class="spec-btn" href="./all-products.html">All 27 products</a>
       </div>
     </div>
   </div>

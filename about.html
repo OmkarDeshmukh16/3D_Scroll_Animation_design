@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us — Aarush Enterprises | Pune, Since 2016</title>
+  <meta name="description"
+    content="About Aarush Enterprises (Datta Nagar, Pune, Maharashtra): Established in 2016, supplying industrial levelling feet, leveling pads, leg levelers, and chemical anchor studs across India.">
+  <meta property="og:title" content="About Us — Aarush Enterprises, Pune">
+  <meta property="og:description"
+    content="Pune-based supplier of precision levelling feet, leveling pads, and anchor studs since 2016. TrustSEAL Verified · GST 27CYHPM6930L1ZV.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%233A1D0E'/%3E%3Cpath d='M12 3v9m-3-7h6m-3 7l-5 3.5h10L12 12zM4 18.5h16a1.5 1.5 0 010 3H4a1.5 1.5 0 010-3z' stroke='%23F6A35C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preload" as="font" type="font/woff2" href="./fonts/schibsted-grotesk.woff2" crossorigin>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/aero-theme.css">
+  <style>
+    .about-shell {
+      padding-top: 96px;
+    }
+
+    .about-hero {
+      padding: 40px 0 34px;
+    }
+
+    .about-hero p {
+      max-width: 700px;
+      font-size: 16.5px;
+      line-height: 1.6;
+    }
+
+    .about-two {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 34px;
+      align-items: start;
+      margin-top: 18px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat-card {
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(42, 26, 20, 0.1);
+      box-shadow: 0 14px 32px rgba(120, 40, 14, 0.1);
+    }
+
+    .stat-card b {
+      display: block;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--burnt);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+
+    .stat-card span {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--sub);
+    }
+
+    .why-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .why-list li {
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(42, 26, 20, 0.1);
+      box-shadow: 0 8px 20px rgba(120, 40, 14, 0.08);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .why-list li::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--tip);
+      border: 2px solid var(--esp);
+      flex-shrink: 0;
+    }
+
+    .fact-card {
+      margin-top: 20px;
+      padding: 10px 24px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(42, 26, 20, 0.11);
+      box-shadow: 0 16px 38px rgba(120, 40, 14, 0.11);
+    }
+
+    .fact-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .fact-tbl td {
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(42, 26, 20, 0.1);
+      color: var(--ink);
+    }
+
+    .fact-tbl tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .fact-tbl td:first-child {
+      width: 34%;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sub);
+    }
+
+    .fact-tbl td:last-child {
+      font-weight: 700;
+    }
+
+    .sub-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(42, 26, 20, 0.12);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .marq {
+      overflow: hidden;
+      border-block: 1px solid rgba(42, 26, 20, 0.14);
+      padding: 18px 0;
+      margin-top: 64px;
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+
+    .mtrack {
+      display: flex;
+      gap: 44px;
+      width: max-content;
+      animation: mq 40s linear infinite;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: rgba(42, 26, 20, 0.52);
+      white-space: nowrap;
+    }
+
+    .mtrack span::after {
+      content: '✦';
+      color: var(--ink);
+      margin-left: 44px;
+      font-size: 14px;
+    }
+
+    @keyframes mq {
+      to { transform: translateX(-50%); }
+    }
+
+    .cta-banner {
+      margin-top: 64px;
+      padding: 32px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(42, 26, 20, 0.12);
+      box-shadow: 0 20px 46px rgba(120, 40, 14, 0.13);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(26px, 3vw, 36px);
+      margin-bottom: 6px;
+    }
+
+    .cta-banner p {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .about-two,
+      .why-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mtrack {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="solid-hdr">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3v9m-3-7h6m-3 7l-5 3.5h10L12 12zM4 18.5h16a1.5 1.5 0 010 3H4a1.5 1.5 0 010-3z" stroke="#ff7a1a"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <b class="logo">AARUSH<i>.</i> ENTERPRISES</b>
+    </a>
+    <div class="header-right">
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a href="./all-products.html">All Products</a>
+        <a href="./about.html" aria-current="page">About Us</a>
+        <a href="./contact.html">Contact Us</a>
+      </nav>
+      <a class="btn" href="tel:08047635117"><span class="call-prefix">Call </span>+91 8047635117</a>
+    </div>
+  </header>
+
+  <main class="about-shell">
+    <div class="wrap">
+      <section class="about-hero">
+        <div class="eyebrow"><span class="pulse"></span><small>ABOUT US · ESTABLISHED 2016</small></div>
+        <h1>Pune made.<br>Trusted <i>since 2016.</i></h1>
+        <p>Established in 2016 at Pune, Maharashtra, Aarush Enterprises is a sole proprietorship firm supplying precision levelling feet, leveling pads, leg levelers, chemical anchor studs, and anti-vibration mounts. Our range is widely acclaimed for design, quality, and reliability, backed by timely shipment and cost-effective factory pricing.</p>
+      </section>
+
+      <div class="about-two">
+        <div>
+          <span class="sub-pill">Key Figures</span>
+          <div class="stat-grid">
+            <div class="stat-card"><b>2016</b><span>Established in Pune</span></div>
+            <div class="stat-card"><b>93%</b><span>Call response rate</span></div>
+            <div class="stat-card"><b>≤ 10</b><span>Dedicated team members</span></div>
+            <div class="stat-card"><b>₹40L–1.5Cr</b><span>Annual turnover</span></div>
+          </div>
+
+          <div class="fact-card" style="margin-top:24px">
+            <table class="fact-tbl">
+              <tr>
+                <td>Business Type</td>
+                <td>Trader – Retailer · Retail, Wholesale &amp; Services</td>
+              </tr>
+              <tr>
+                <td>Proprietor</td>
+                <td>Savita Kummanna Mutgekar</td>
+              </tr>
+              <tr>
+                <td>Manager</td>
+                <td>Mangesh Mudgekar</td>
+              </tr>
+              <tr>
+                <td>GST No.</td>
+                <td>27CYHPM6930L1ZV (Registered 09-07-2017)</td>
+              </tr>
+              <tr>
+                <td>TrustSEAL</td>
+                <td>TrustSEAL Verified · Payment Protected</td>
+              </tr>
+              <tr>
+                <td>Payment Modes</td>
+                <td>Cash, Cheque, Credit Card, Bank Transfer</td>
+              </tr>
+              <tr>
+                <td>Shipment Mode</td>
+                <td>By road</td>
+              </tr>
+              <tr>
+                <td>Banker</td>
+                <td>Janaseva Sahakari Bank Ltd</td>
+              </tr>
+              <tr>
+                <td>Address</td>
+                <td>Sr.No.43, Land No.3, Opposite Kelkar Auto., Datta Nagar, Katraj Post Office, Pune – 411046, Maharashtra</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <span class="sub-pill">Why Customers Choose Us</span>
+          <ul class="why-list">
+            <li>Reliable range of products</li>
+            <li>Well managed services</li>
+            <li>Experienced professionals</li>
+            <li>Strict quality standards</li>
+            <li>Timely delivery</li>
+            <li>Strong vendor base</li>
+            <li>Wide distribution network</li>
+            <li>Huge warehouse</li>
+            <li>Customized packaging</li>
+            <li>Competitive pricing</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="marq" aria-label="Supported industrial and furniture applications">
+        <div class="mtrack" id="mq"></div>
+      </div>
+
+      <section class="cta-banner" aria-label="Browse catalog or contact us">
+        <div>
+          <h2>Ready to specify parts for your machines?</h2>
+          <p>Explore all 27 levelling feet, pads, and anchor studs or send us an enquiry directly.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn" href="./all-products.html">All 27 Products →</a>
+          <a class="btn btn-ghost" href="./contact.html">Contact Us</a>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <div>© Aarush Enterprises · Datta Nagar, Pune 411046 · <a href="tel:08047635117">+91 8047635117</a></div>
+        <div>
+          <a href="./index.html">Home</a>
+          <a href="./all-products.html">All Products</a>
+          <a href="./about.html">About Us</a>
+          <a href="./contact.html">Contact Us</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <button id="qb" type="button"><span id="qn">0</span> in quote list · Send →</button>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { loadCatalog } from './js/catalog-data.js';
+    import { createQuoteStore } from './js/quote.js';
+
+    const APPS = [
+      'Injection Moulding', 'CNC Machines', 'HVAC Equipment', 'Conveyors',
+      'Lathe Machines', 'Compressors', 'Pharma Equipment', 'Packaging Machines',
+      'Food Machinery', 'Textile Machines', 'Refrigerators', 'Kitchen Cabinets',
+      'Office Tables', 'Washing Machines', 'Racks & Shelves', 'Display Units'
+    ];
+    const mq = document.getElementById('mq');
+    if (mq) mq.innerHTML = [...APPS, ...APPS].map(a => `<span>${a}</span>`).join('');
+
+    loadCatalog({ skipSEO: true }).then(cat => createQuoteStore(cat)).catch(() => {});
+  </script>
+</body>
+
+</html>

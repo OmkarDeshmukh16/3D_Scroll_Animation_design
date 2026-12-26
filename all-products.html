@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Products — 27 Levelling Feet, Pads &amp; Anchor Studs | Aarush Enterprises, Pune</title>
+  <meta name="description"
+    content="Browse all 27 levelling feet, leveling pads, leg levelers, chemical anchor studs, and anti-vibration mounts from Aarush Enterprises, Pune. Filter by material, thread size, and load capacity.">
+  <meta property="og:title" content="All Products — Aarush Enterprises, Pune">
+  <meta property="og:description"
+    content="Filter and compare all 27 industrial levelling feet, pads, and anchor studs with approximate pricing from Aarush Enterprises.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%233A1D0E'/%3E%3Cpath d='M12 3v9m-3-7h6m-3 7l-5 3.5h10L12 12zM4 18.5h16a1.5 1.5 0 010 3H4a1.5 1.5 0 010-3z' stroke='%23F6A35C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="./data/products.json" as="fetch" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./fonts/schibsted-grotesk.woff2" crossorigin>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/products.css">
+  <link rel="stylesheet" href="./css/aero-theme.css">
+  <style>
+    .standalone-catalog #rest {
+      padding-top: 88px;
+    }
+
+    .standalone-catalog #explorer {
+      background: transparent;
+      padding-top: 32px;
+    }
+  </style>
+</head>
+
+<body class="past standalone-catalog">
+  <canvas id="c" aria-label="Interactive 3D product stage inside detail view"></canvas>
+
+  <header class="solid-hdr">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3v9m-3-7h6m-3 7l-5 3.5h10L12 12zM4 18.5h16a1.5 1.5 0 010 3H4a1.5 1.5 0 010-3z" stroke="#ff7a1a"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <b class="logo">AARUSH<i>.</i> ENTERPRISES</b>
+    </a>
+    <div class="header-right">
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a href="./all-products.html" aria-current="page">All Products</a>
+        <a href="./about.html">About Us</a>
+        <a href="./contact.html">Contact Us</a>
+      </nav>
+      <a class="btn" href="tel:08047635117"><span class="call-prefix">Call </span>+91 8047635117</a>
+    </div>
+  </header>
+
+  <main id="rest">
+    <div class="wrap">
+      <div id="webglFallback" role="status" style="position:static;max-width:none;margin:12px 0 0">
+        <strong>3D preview unavailable in this browser.</strong> You can still filter, compare, and inspect specifications for all 27 products.
+      </div>
+
+      <div class="blk" id="explorer">
+        <div class="sec-head rv in">
+          <div class="eyebrow"><span class="pulse"></span><small>ALL PRODUCTS · 11 CATEGORIES · 27 ITEMS</small></div>
+          <h1>Every part<br><i>up close.</i></h1>
+          <p>Filter by category, material, thread size, or load capacity. Approximate per-piece pricing from Aarush Enterprises, Pune.</p>
+        </div>
+        <div id="explorerMount"></div>
+      </div>
+
+      <section class="sr-only" id="seo-catalog" aria-label="Full catalog text index"></section>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <div>© Aarush Enterprises · Datta Nagar, Pune 411046 · <a href="tel:08047635117">+91 8047635117</a></div>
+        <div>
+          <a href="./index.html">Home</a>
+          <a href="./all-products.html">All Products</a>
+          <a href="./about.html">About Us</a>
+          <a href="./contact.html">Contact Us</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Compare Tray & Side-by-Side Modal -->
+  <div id="compareTray" hidden aria-label="Product comparison tray"></div>
+  <div id="compareMd" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+    <div class="cmp-box" id="compareBox"></div>
+  </div>
+  <button class="cmp-close" id="compareClose" type="button" aria-label="Close comparison">×</button>
+
+  <!-- Product Detail Overlay -->
+  <div id="md" role="dialog" aria-modal="true" aria-labelledby="mdTitle">
+    <div class="mbox" id="mbox"></div>
+  </div>
+  <button class="mx" id="mx" type="button" aria-label="Close product detail">×</button>
+
+  <button id="qb" type="button"><span id="qn">0</span> in quote list · Send →</button>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { loadCatalog } from './js/catalog-data.js';
+    import { createWebGLEngine } from './js/webgl-engine.js';
+    import { createQuoteStore } from './js/quote.js';
+    import { initExplorer } from './js/explorer.js';
+    import { initDetailModal } from './js/detail.js';
+
+    async function boot() {
+      const catalog = await loadCatalog();
+      const stageCanvas = document.getElementById('c');
+      const quoteStore = createQuoteStore(catalog);
+
+      let detailCtrl = null;
+      const openProduct = (productId) => {
+        detailCtrl?.openById(productId);
+      };
+
+      await new Promise(r => requestAnimationFrame(() => r()));
+      const engine = createWebGLEngine(stageCanvas, null);
+
+      initExplorer({
+        catalog,
+        quoteStore,
+        onOpenProduct: openProduct
+      });
+
+      detailCtrl = initDetailModal({
+        catalog,
+        engine,
+        quoteStore,
+        tourCtrl: null
+      });
+    }
+
+    boot().catch(err => {
+      console.error('All Products boot error:', err);
+      const fb = document.getElementById('webglFallback');
+      if (fb) {
+        fb.style.display = 'block';
+        fb.textContent = 'Could not load catalog data. Serve this directory over HTTP (e.g. npx serve .).';
+      }
+    });
+  </script>
+</body>
+
+</html>

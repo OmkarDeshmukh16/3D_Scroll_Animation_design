@@ -363,7 +363,7 @@ export function createWebGLEngine(stageCanvas, bgCanvas) {
   }
 
   try {
-    bgCtx = bgCanvas.getContext('webgl', { preserveDrawingBuffer: true });
+    bgCtx = bgCanvas ? bgCanvas.getContext('webgl', { preserveDrawingBuffer: true }) : null;
     if (bgCtx) {
       const pr = compileProgram(bgCtx, BG);
       const U = k => bgCtx.getUniformLocation(pr, k);
