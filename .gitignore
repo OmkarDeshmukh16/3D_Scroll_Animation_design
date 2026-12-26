@@ -1,0 +1,14 @@
+# Python virtual environment for one-off cutout script
+.venv-cutouts/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local secrets & Vercel artifacts
+.env
+.env.local
+.vercel/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db

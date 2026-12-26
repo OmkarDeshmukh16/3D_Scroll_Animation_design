@@ -1,0 +1,364 @@
+{
+  "items": [
+    {
+      "num": "01",
+      "productId": 2,
+      "slug": "stainless-steel-leveling-feet",
+      "name": "Stainless Steel Leveling Feet",
+      "theme": "glacier",
+      "giant": [
+        "SS",
+        "Feet"
+      ],
+      "isStart": false,
+      "isNew": false,
+      "scale": 1,
+      "yOffset": 0,
+      "image": "images/range/01-stainless-steel-leveling-feet.webp",
+      "thumb": "images/range/01-stainless-steel-leveling-feet-thumb.webp",
+      "width": 404,
+      "height": 748,
+      "bbox": [
+        0.0149,
+        0.008,
+        0.9851,
+        0.992
+      ],
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/465010802/NV/WD/WB/53041041/metal-leveller-feet-1000x1000.jpeg",
+      "sourceSize": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "num": "02",
+      "productId": 1,
+      "slug": "metal-leveling-feet",
+      "name": "Metal Leveling Feet",
+      "theme": "aqua",
+      "giant": [
+        "Metal",
+        "Feet"
+      ],
+      "isStart": false,
+      "isNew": false,
+      "scale": 1,
+      "yOffset": 0,
+      "image": "images/range/02-metal-leveling-feet.webp",
+      "thumb": "images/range/02-metal-leveling-feet-thumb.webp",
+      "width": 686,
+      "height": 757,
+      "bbox": [
+        0.0087,
+        0.0079,
+        0.9913,
+        0.9921
+      ],
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/465018032/DP/PQ/RH/53041041/leveling-feet-1000x1000.jpeg",
+      "sourceSize": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "num": "03",
+      "productId": 12,
+      "slug": "nylon-leveling-pad",
+      "name": "Nylon Leveling Pad",
+      "theme": "olive",
+      "giant": [
+        "Nylon",
+        "Pad"
+      ],
+      "isStart": false,
+      "isNew": false,
+      "scale": 1,
+      "yOffset": 0,
+      "image": "images/range/03-nylon-leveling-pad.webp",
+      "thumb": "images/range/03-nylon-leveling-pad-thumb.webp",
+      "width": 871,
+      "height": 641,
+      "bbox": [
+        0.0069,
+        0.0094,
+        0.9931,
+        0.9906
+      ],
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/465018391/ZY/DQ/OV/53041041/ss-and-ms-leveling-pads-1000x1000.jpeg",
+      "sourceSize": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "num": "04",
+      "productId": 0,
+      "slug": "adjustable-levelling-feet",
+      "name": "Adjustable Levelling Feet",
+      "theme": "volt",
+      "giant": [
+        "Black",
+        "Feet"
+      ],
+      "isStart": false,
+      "isNew": false,
+      "scale": 1,
+      "yOffset": 0,
+      "image": "images/range/04-adjustable-levelling-feet.webp",
+      "thumb": "images/range/04-adjustable-levelling-feet-thumb.webp",
+      "width": 502,
+      "height": 486,
+      "bbox": [
+        0.012,
+        0.0123,
+        0.988,
+        0.9877
+      ],
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/4/407399214/VF/AA/TI/53041041/leveling-feets-1000x1000.jpg",
+      "sourceSize": [
+        1000,
+        579
+      ]
+    },
+    {
+      "num": "05",
+      "productId": 4,
+      "slug": "swivel-stud-leveling-feet-zinc-plated",
+      "name": "Swivel Stud Leveling Feet (Zinc Plated)",
+      "theme": "sandstone",
+      "giant": [
+        "Zinc",
+        "Swivel"
+      ],
+      "isStart": false,
+      "isNew": false,
+      "scale": 1,
+      "yOffset": 0,
+      "image": "images/range/05-swivel-stud-leveling-feet-zinc-plated.webp",
+      "thumb": "images/range/05-swivel-stud-leveling-feet-zinc-plated-thumb.webp",
+      "width": 940,
+      "height": 667,
+      "bbox": [
+        0.0064,
+        0.009,
+        0.9936,
+        0.991
+      ],
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/465018769/SF/GD/VS/53041041/swivel-stud-leveling-feet-1000x1000.jpeg",
+      "sourceSize": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "num": "06",
+      "productId": 13,
+      "slug": "adjustable-leg-leveler",
+      "name": "Adjustable Leg Leveler",
+      "theme": "ember",
+      "giant": [
+        "Leg",
+        "Leveler"
+      ],
+      "isStart": true,
+      "isNew": false,
+      "scale": 1,
+      "yOffset": 0,
+      "image": "images/range/06-adjustable-leg-leveler.webp",
+      "thumb": "images/range/06-adjustable-leg-leveler-thumb.webp",
+      "width": 473,
+      "height": 727,
+      "bbox": [
+        0.0127,
+        0.0083,
+        0.9873,
+        0.9917
+      ],
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2026/2/582670330/WV/ZH/TK/53041041/adjustable-leg-leveler-1000x1000.jpg",
+      "sourceSize": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "num": "07",
+      "productId": 6,
+      "slug": "polished-leveling-pad",
+      "name": "Polished Leveling Pad",
+      "theme": "coral",
+      "giant": [
+        "Polish",
+        "Pad"
+      ],
+      "isStart": false,
+      "isNew": false,
+      "scale": 1,
+      "yOffset": 0,
+      "image": "images/range/07-polished-leveling-pad.webp",
+      "thumb": "images/range/07-polished-leveling-pad-thumb.webp",
+      "width": 612,
+      "height": 860,
+      "bbox": [
+        0.0098,
+        0.007,
+        0.9902,
+        0.993
+      ],
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/465017481/CL/IY/SG/53041041/leveling-pads-1000x1000.jpeg",
+      "sourceSize": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "num": "08",
+      "productId": 8,
+      "slug": "nickel-plated-leveling-pad",
+      "name": "Nickel Plated Leveling Pad",
+      "theme": "rose",
+      "giant": [
+        "Nickel",
+        "Pad"
+      ],
+      "isStart": false,
+      "isNew": false,
+      "scale": 1,
+      "yOffset": 0,
+      "image": "images/range/08-nickel-plated-leveling-pad.webp",
+      "thumb": "images/range/08-nickel-plated-leveling-pad-thumb.webp",
+      "width": 748,
+      "height": 838,
+      "bbox": [
+        0.008,
+        0.0072,
+        0.992,
+        0.9928
+      ],
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/465017693/WT/KP/MJ/53041041/product.jpeg",
+      "sourceSize": [
+        864,
+        1152
+      ]
+    },
+    {
+      "num": "09",
+      "productId": 17,
+      "slug": "chemical-anchor-studs-with-nut-washer",
+      "name": "Chemical Anchor Studs With Nut & Washer",
+      "theme": "burgundy",
+      "giant": [
+        "Chem",
+        "Stud"
+      ],
+      "isStart": false,
+      "isNew": false,
+      "scale": 1,
+      "yOffset": 0,
+      "image": "images/range/09-chemical-anchor-studs-with-nut-washer.webp",
+      "thumb": "images/range/09-chemical-anchor-studs-with-nut-washer-thumb.webp",
+      "width": 462,
+      "height": 806,
+      "bbox": [
+        0.013,
+        0.0074,
+        0.987,
+        0.9926
+      ],
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/465017779/NX/KX/LI/53041041/chemical-anchor-studs-with-one-nut-washer-1000x1000.jpeg",
+      "sourceSize": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "num": "10",
+      "productId": 18,
+      "slug": "carbon-steel-stud-anchor",
+      "name": "Carbon Steel Stud Anchor",
+      "theme": "lavender",
+      "giant": [
+        "Carbon",
+        "Anchor"
+      ],
+      "isStart": false,
+      "isNew": false,
+      "scale": 1,
+      "yOffset": 0,
+      "image": "images/range/10-carbon-steel-stud-anchor.webp",
+      "thumb": "images/range/10-carbon-steel-stud-anchor-thumb.webp",
+      "width": 141,
+      "height": 841,
+      "bbox": [
+        0.0426,
+        0.0071,
+        0.9574,
+        0.9929
+      ],
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/465019076/NW/GY/GJ/53041041/product-jpeg-1000x1000.jpeg",
+      "sourceSize": [
+        750,
+        1000
+      ]
+    },
+    {
+      "num": "11",
+      "productId": 20,
+      "slug": "industrial-polyamide-levelling-pad",
+      "name": "Industrial Polyamide Levelling Pad",
+      "theme": "navy",
+      "giant": [
+        "Poly",
+        "Pad"
+      ],
+      "isStart": false,
+      "isNew": false,
+      "scale": 1,
+      "yOffset": 0,
+      "image": "images/range/11-industrial-polyamide-levelling-pad.webp",
+      "thumb": "images/range/11-industrial-polyamide-levelling-pad-thumb.webp",
+      "width": 936,
+      "height": 700,
+      "bbox": [
+        0.0064,
+        0.0086,
+        0.9936,
+        0.9914
+      ],
+      "sourceUrl": "https://5.imimg.com/data5/ANDROID/Default/2025/3/494895571/PW/RV/KH/53041041/product-jpeg-1000x1000.jpg",
+      "sourceSize": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "num": "12",
+      "productId": 3,
+      "slug": "swivel-stud-leveling-feet-polished",
+      "name": "Swivel Stud Leveling Feet (Polished)",
+      "theme": "panda",
+      "giant": [
+        "Swivel",
+        "Stud"
+      ],
+      "isStart": false,
+      "isNew": false,
+      "scale": 1,
+      "yOffset": 0,
+      "image": "images/range/12-swivel-stud-leveling-feet-polished.webp",
+      "thumb": "images/range/12-swivel-stud-leveling-feet-polished-thumb.webp",
+      "width": 368,
+      "height": 527,
+      "bbox": [
+        0.0163,
+        0.0114,
+        0.9837,
+        0.9886
+      ],
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/465018277/JV/WZ/UZ/53041041/swel-leveling-feet-1000x1000.jpeg",
+      "sourceSize": [
+        1000,
+        1000
+      ]
+    }
+  ]
+}

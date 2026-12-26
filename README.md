@@ -49,3 +49,9 @@ Open `http://localhost:3000/contact`.
 2. Set `TURNSTILE_SECRET_KEY` in Vercel environment variables.
 3. In `contact.html`, include the Turnstile script (`https://challenges.cloudflare.com/turnstile/v0/api.js`) and render `<div class="cf-turnstile" data-sitekey="YOUR_SITE_KEY"></div>` inside the `#turnstileSlot` hook.
 4. In `js/contact.js`, `getTurnstileToken()` automatically reads `[name="cf-turnstile-response"]` when present and submits it as `turnstileToken` to `api/enquiry.js`, which verifies it against `challenges.cloudflare.com/turnstile/v0/siteverify`.
+
+---
+
+## Range Selector Cut-Outs & Image Rights
+- Product cut-outs in `images/range/` are generated from the seller's own IndiaMART catalog photos via `scripts/make-cutouts.py` (using Python 3.12 in `.venv-cutouts` and `rembg` `isnet-general-use` with alpha matting).
+- **Note for site owner:** Before publishing to production, please confirm you hold usage rights for all product photographs in `images/range/` and `data/products.json`.

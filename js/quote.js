@@ -83,6 +83,13 @@ export function createQuoteStore(catalog) {
     }
   }
 
+  function reload() {
+    basket.clear();
+    loadSavedIds().forEach(id => basket.add(id));
+    syncUI();
+    listeners.forEach(fn => fn(basket));
+  }
+
   if (qb) {
     qb.addEventListener('click', sendQuote);
   }
@@ -94,6 +101,7 @@ export function createQuoteStore(catalog) {
     size: () => basket.size,
     getIds: () => [...basket],
     toggle,
+    reload,
     sendQuote,
     showToast,
     subscribe: fn => {

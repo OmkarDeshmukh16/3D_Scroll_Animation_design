@@ -194,75 +194,51 @@ vec3 scene(int k, vec2 u){
   vec3 c = vec3(0.0);
   float hz = at.y + 0.22;
   if(k == 0){
-    vec3 warm = vec3(1.0, 0.42, 0.08);
-    c = mix(vec3(0.02, 0.03, 0.055), vec3(0.085, 0.11, 0.175), 1.0 - smoothstep(hz, 1.0, u.y));
-    c += warm * 0.42 * exp(-abs(u.y - hz) * 4.8);
-    if(u.y > hz){
-      float x = u.x * 3.0;
-      float col = floor(x);
-      float top = hz + 0.08 + 0.34 * h(vec2(col, 3.0));
-      if(u.y < top){
-        c *= 0.46;
-        c += warm * 0.45 * step(0.84, h(floor(vec2(u.x * 40.0, u.y * 28.0)))) * step(0.42, fract(u.x * 40.0)) * step(0.52, fract(u.y * 28.0)) * 0.45;
-      }
-      for(int i = 0; i < 3; i++){
-        float fi = float(i);
-        float bx = u.x - (-1.2 + fi * 1.2) - (1.0 - u.y) * (0.35 + 0.1 * sin(T * 0.3 + fi));
-        c += vec3(0.52, 0.65, 0.92) * 0.085 * exp(-bx * bx * 26.0) * smoothstep(hz, 1.0, u.y);
-      }
-    } else {
+    // Ember Studio (Hero warm peach & espresso silhouette)
+    vec3 skyTop = vec3(0.925, 0.537, 0.380);
+    vec3 skyBot = vec3(0.984, 0.804, 0.667);
+    vec3 deepAcc = vec3(0.804, 0.361, 0.204);
+    c = mix(skyBot, skyTop, smoothstep(-0.6, 0.9, u.y));
+    c += vec3(0.14, 0.08, 0.04) * exp(-abs(u.y - hz) * 4.5);
+    if(u.y < hz){
       float z = 0.35 / (hz - u.y + 0.001);
       float x = u.x * z;
-      float g = max(line(x * 2.5, 0.03 * z), line(z * 2.5 - T * 0.25, 0.05 * z));
-      c = vec3(0.02, 0.026, 0.04) + warm * g * 0.48 * exp(-z * 0.58);
-      c += warm * 0.22 * exp(-(hz - u.y) * 9.0);
+      float g = max(line(x * 2.5, 0.025 * z), line(z * 2.5 - T * 0.22, 0.04 * z));
+      c = mix(c, deepAcc * 0.78, g * 0.22 * exp(-z * 0.55));
     }
-    for(int i = 0; i < 3; i++){
-      float s = 9.0 + float(i) * 7.0;
-      vec2 q = u * s + vec2(sin(T * 0.4 + float(i)) * 0.6, -T * (0.7 + float(i) * 0.4));
-      vec2 id = floor(q);
-      vec2 f = fract(q) - 0.5 - 0.35 * (vec2(h(id), h(id + 5.0)) - 0.5);
-      c += warm * step(0.86, h(id + float(i) * 9.0)) * 0.011 / (dot(f, f) * 14.0 + 0.02) * 0.18;
-    }
+    c += vec3(0.06, 0.04, 0.02) * fbm(u * 2.2 + vec2(T * 0.02, 0.0));
   } else if(k == 1){
-    c = mix(vec3(0.012, 0.075, 0.18), vec3(0.02, 0.18, 0.38), exp(-length(u - at) * 0.85));
+    // Glacier / Aqua technical blueprint wash
+    vec3 top = vec3(0.56, 0.72, 0.85);
+    vec3 bot = vec3(0.90, 0.95, 0.98);
+    c = mix(bot, top, smoothstep(-0.65, 0.85, u.y));
     vec2 q = u + vec2(T * 0.012, 0.0);
-    c += vec3(0.35, 0.72, 1.0) * (max(line(q.x * 12.0, 0.04), line(q.y * 12.0, 0.04)) * 0.07 + max(line(q.x * 2.4, 0.012), line(q.y * 2.4, 0.012)) * 0.18);
-    float r = length(u - at - vec2(0.0, 0.5));
-    for(int i = 0; i < 3; i++){
-      float rr = 0.55 + float(i) * 0.22;
-      float a = atan(u.y - at.y - 0.5, u.x - at.x);
-      c += vec3(0.5, 0.85, 1.0) * (1.0 - smoothstep(0.0, 0.004, abs(r - rr))) * step(0.45, fract(a * (4.0 + float(i) * 3.0) / 6.283 + T * 0.04 * (float(i) - 1.0))) * 0.5;
-    }
-    c += vec3(0.6, 0.9, 1.0) * 0.22 * exp(-abs(u.y - (fract(T * 0.13) * 2.4 - 1.2)) * 60.0);
+    float grid = max(line(q.x * 10.0, 0.03), line(q.y * 10.0, 0.03)) * 0.06
+               + max(line(q.x * 2.2, 0.012), line(q.y * 2.2, 0.012)) * 0.14;
+    c = mix(c, vec3(0.28, 0.48, 0.68), grid);
   } else if(k == 2){
+    // Sandstone warm silk sweep
     vec2 q = u * 1.25;
-    float a = fbm(q + vec2(T * 0.045, 0.0));
-    float b = fbm(q * 1.2 + a * 2.5 - vec2(0.0, T * 0.065));
-    float v = fbm(q + b * 3.0);
-    c = mix(vec3(0.02, 0.03, 0.05), vec3(0.20, 0.28, 0.38), v);
-    c += vec3(0.85, 0.92, 1.0) * pow(max(0.0, sin(v * 17.0 + b * 6.0)), 14.0) * 0.38;
-    c += vec3(1.0, 0.5, 0.15) * pow(b, 4.0) * 0.95;
-    c *= 1.0 - 0.35 * length(u - at) * 0.5;
+    float a = fbm(q + vec2(T * 0.04, 0.0));
+    float b = fbm(q * 1.2 + a * 2.2 - vec2(0.0, T * 0.055));
+    float v = fbm(q + b * 2.6);
+    c = mix(vec3(0.83, 0.65, 0.49), vec3(0.98, 0.91, 0.83), v);
+    c += vec3(0.08, 0.04, 0.01) * pow(max(0.0, sin(v * 14.0 + b * 4.0)), 8.0) * 0.18;
   } else if(k == 3){
-    float g = fbm(u * 3.0) * 0.6 + fbm(u * 22.0) * 0.4;
-    c = vec3(0.28, 0.27, 0.26) * (0.42 + g * 0.78);
-    c -= 0.12 * step(0.965, n(u * 60.0));
-    c *= 1.0 - 0.32 * max(line(u.x * 1.1, 0.006), line(u.y * 1.4 + 0.2, 0.006));
-    vec2 d = u - at - vec2(0.0, 0.45);
-    c *= 0.25 + 1.12 * exp(-dot(d, d) * 1.1);
-    c *= vec3(1.08, 1.0, 0.92);
-    float s = u.x * 0.8 - u.y + 0.3;
-    c += vec3(1.0, 0.75, 0.45) * 0.09 * (1.0 - smoothstep(0.0, 0.12, abs(fract(s * 1.6 - T * 0.03) - 0.5) - 0.12));
+    // Architectural mineral plaster / concrete
+    float g = fbm(u * 3.0) * 0.55 + fbm(u * 20.0) * 0.45;
+    c = mix(vec3(0.88, 0.84, 0.80), vec3(0.76, 0.71, 0.66), g * 0.65);
+    c -= 0.06 * max(line(u.x * 1.1, 0.006), line(u.y * 1.4 + 0.2, 0.006));
   } else {
-    c = mix(vec3(0.09, 0.02, 0.08), vec3(0.012, 0.02, 0.05), length(u - at) * 0.62);
+    // Rose / Coral harmonic studio ripples
+    c = mix(vec3(0.99, 0.84, 0.80), vec3(0.91, 0.47, 0.41), smoothstep(-0.65, 0.9, u.y));
     vec2 d = u - at; d.y *= 2.6;
     float r = length(d);
-    c += vec3(1.0, 0.42, 0.08) * pow(max(0.0, sin(r * 22.0 - T * 3.8)), 10.0) * exp(-r * 1.15) * 0.85;
-    for(int i = 0; i < 5; i++){
+    c -= vec3(0.14, 0.06, 0.05) * pow(max(0.0, sin(r * 20.0 - T * 3.2)), 8.0) * exp(-r * 1.25) * 0.28;
+    for(int i = 0; i < 4; i++){
       float fi = float(i);
-      float y = 0.45 + 0.09 * fi + sin(u.x * (5.0 + fi) + T * (2.0 + fi * 0.4)) * 0.065 * exp(-abs(u.x - at.x) * 0.4) * (1.0 - fi * 0.12);
-      c += mix(vec3(0.15, 0.78, 1.0), vec3(1.0, 0.35, 0.45), fi / 4.0) * 0.0022 / (abs(u.y - y) + 0.0045);
+      float y = 0.45 + 0.09 * fi + sin(u.x * (5.0 + fi) + T * (1.8 + fi * 0.35)) * 0.055 * exp(-abs(u.x - at.x) * 0.45);
+      c = mix(c, vec3(0.80, 0.34, 0.20), 0.18 * (0.004 / (abs(u.y - y) + 0.005)));
     }
   }
   return c;
@@ -281,10 +257,10 @@ void main(){
   }
   vec2 d = u - at; d.y *= 3.4;
   float r = length(d);
-  c *= 1.0 - 0.52 * exp(-r * r * 14.0);
-  c += vec3(1.0, 0.52, 0.14) * (0.0042 / (abs(r - 0.50) + 0.006) + 0.0016 / (abs(r - 0.66) + 0.006) * (0.6 + 0.4 * sin(atan(d.y, d.x) * 3.0 - T * 1.5)));
-  c *= 1.0 - 0.14 * dot(u * 0.5, u * 0.5);
-  c += (h(u * 500.0 + fract(T)) - 0.5) * 0.022;
+  // Subtle studio pedestal contact shadow & clean halo around the 3D object
+  c *= 1.0 - 0.12 * exp(-r * r * 12.0);
+  c += vec3(1.0, 0.94, 0.88) * 0.26 * exp(-r * r * 2.2);
+  c += (h(u * 500.0 + fract(T)) - 0.5) * 0.015;
   gl_FragColor = vec4(c, 1.0);
 }`;
 
