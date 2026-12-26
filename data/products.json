@@ -761,8 +761,12 @@
       "model": 2,
       "name": "Chemical Anchor Fastener",
       "price": 60,
-      "image": "",
-      "gallery": [],
+      "image": "https://5.imimg.com/data5/SELLER/Default/2024/4/407392081/OI/JC/VS/53041041/chemical-anchor-fasteners-500x500.jpg",
+      "gallery": [
+        "https://5.imimg.com/data5/SELLER/Default/2024/4/407392081/OI/JC/VS/53041041/chemical-anchor-fasteners-500x500.jpg",
+        "https://5.imimg.com/data5/SELLER/Default/2024/11/465017080/EU/EM/GM/53041041/chemical-anchor-fasteners-500x500.jpeg",
+        "https://5.imimg.com/data5/SELLER/Default/2024/11/465017111/SM/XS/AB/53041041/chemical-anchor-fasteners-500x500.jpeg"
+      ],
       "specs": [
         ["Pack", "Piece"]
       ],
@@ -775,7 +779,7 @@
       "threadSizes": [],
       "applications": ["Concrete Anchoring"],
       "isThinData": true,
-      "_todo": "Add photo URL, material grade, thread diameters, and load rating."
+      "_todo": "Add material grade, thread diameters, and load rating."
     },
     {
       "id": 23,
@@ -784,8 +788,12 @@
       "model": 1,
       "name": "Stainless Steel Leg Leveler",
       "price": 50,
-      "image": "",
-      "gallery": [],
+      "image": "https://5.imimg.com/data5/SELLER/Default/2024/11/465010273/QT/WR/RZ/53041041/leg-leveler-500x500.jpeg",
+      "gallery": [
+        "https://5.imimg.com/data5/SELLER/Default/2024/11/465010273/QT/WR/RZ/53041041/leg-leveler-500x500.jpeg",
+        "https://5.imimg.com/data5/SELLER/Default/2026/2/582679889/KC/DX/SD/53041041/leveling-feet-500x500.jpeg",
+        "https://5.imimg.com/data5/SELLER/Default/2026/2/582679838/QT/XN/EK/53041041/swel-leveling-feet-500x500.jpeg"
+      ],
       "specs": [
         ["Material", "Stainless Steel"]
       ],
@@ -798,7 +806,7 @@
       "threadSizes": [],
       "applications": [],
       "isThinData": true,
-      "_todo": "Add photo URL, thread size, base diameter, and load capacity."
+      "_todo": "Add thread size, base diameter, and load capacity."
     },
     {
       "id": 24,
@@ -807,8 +815,14 @@
       "model": 1,
       "name": "Industrial Level Adjuster",
       "price": 100,
-      "image": "",
-      "gallery": [],
+      "image": "https://5.imimg.com/data5/SELLER/Default/2024/11/465019169/RJ/YI/IS/53041041/antivibration-mounts-500x500.jpeg",
+      "gallery": [
+        "https://5.imimg.com/data5/SELLER/Default/2024/11/465019169/RJ/YI/IS/53041041/antivibration-mounts-500x500.jpeg",
+        "https://5.imimg.com/data5/ANDROID/Default/2025/3/494900909/GN/HI/FO/53041041/product-jpeg-500x500.jpeg",
+        "https://5.imimg.com/data5/SELLER/Default/2024/4/407398385/CO/RO/JR/53041041/level-adjuster-500x500.jpg",
+        "https://5.imimg.com/data5/SELLER/Default/2024/4/407394549/GQ/KW/XV/53041041/industrial-leveling-pad-500x500.jpg",
+        "https://5.imimg.com/data5/SELLER/Default/2021/11/RL/HZ/RO/53041041/leveling-mounts-500x500.jpeg"
+      ],
       "specs": [
         ["Application", "Industrial"]
       ],
@@ -821,7 +835,7 @@
       "threadSizes": [],
       "applications": ["Industrial"],
       "isThinData": true,
-      "_todo": "Add photo URL, material, thread size, base diameter, and load capacity."
+      "_todo": "Add material, thread size, base diameter, and load capacity."
     },
     {
       "id": 25,
@@ -830,8 +844,11 @@
       "model": 0,
       "name": "Anti Vibration Mounts · Adjustable Levelling Feet",
       "price": 60,
-      "image": "",
-      "gallery": [],
+      "image": "https://5.imimg.com/data5/ANDROID/Default/2025/3/494896232/ED/LB/MT/53041041/product-jpeg-500x500.jpeg",
+      "gallery": [
+        "https://5.imimg.com/data5/ANDROID/Default/2025/3/494896232/ED/LB/MT/53041041/product-jpeg-500x500.jpeg",
+        "https://5.imimg.com/data5/ANDROID/Default/2025/3/494896894/ZN/HU/YR/53041041/product-jpeg-500x500.jpeg"
+      ],
       "specs": [
         ["Function", "Anti-vibration"]
       ],
@@ -844,7 +861,7 @@
       "threadSizes": [],
       "applications": [],
       "isThinData": true,
-      "_todo": "Add photo URL, elastomer/steel specs, thread size, and load capacity."
+      "_todo": "Add elastomer/steel specs, thread size, and load capacity."
     },
     {
       "id": 26,
@@ -852,13 +869,18 @@
       "categoryId": "ss",
       "model": 2,
       "name": "Stainless Steel Stud",
-      "price": 0,
-      "image": "",
-      "gallery": [],
+      "price": 100,
+      "image": "https://5.imimg.com/data5/SELLER/Default/2024/11/465018931/MV/HU/PZ/53041041/chemical-anchor-stud-500x500.jpeg",
+      "gallery": [
+        "https://5.imimg.com/data5/SELLER/Default/2024/11/465018931/MV/HU/PZ/53041041/chemical-anchor-stud-500x500.jpeg",
+        "https://5.imimg.com/data5/SELLER/Default/2024/11/465017915/PI/RL/GY/53041041/leveling-feet-500x500.jpeg",
+        "https://5.imimg.com/data5/SELLER/Default/2024/11/463841294/OS/WK/SR/53041041/swel-leveling-feet-500x500.jpeg",
+        "https://5.imimg.com/data5/SELLER/Default/2023/1/ED/HV/OX/53041041/product-500x500.jpg"
+      ],
       "specs": [
         ["Material", "Stainless Steel"]
       ],
-      "description": "Price and specifications on request.",
+      "description": "Specifications on request. Call or send an enquiry.",
       "loadKg": null,
       "baseDiameterMm": null,
       "heightMm": null,
@@ -867,7 +889,7 @@
       "threadSizes": [],
       "applications": [],
       "isThinData": true,
-      "_todo": "Add approximate price, photo URL, thread diameter, and stud length."
+      "_todo": "Add thread diameter and stud length."
     }
   ]
 }

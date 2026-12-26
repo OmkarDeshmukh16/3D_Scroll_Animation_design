@@ -564,13 +564,53 @@ body.past .site-header {
   from { transform: perspective(1000px) rotateX(8deg) scale(0.95); opacity: 0; }
 }
 
-.mimg {
+.mimg-wrap {
+  display: flex;
+  flex-direction: column;
   background: radial-gradient(circle at 50% 42%, #fff, var(--disc) 85%);
+  border-right: 1px solid color-mix(in srgb, var(--keyInk) 8%, transparent);
+}
+
+.mimg {
+  background: transparent;
   display: grid;
   place-items: center;
-  min-height: 340px;
+  min-height: 320px;
+  flex: 1;
   perspective: 900px;
-  border-right: 1px solid color-mix(in srgb, var(--keyInk) 8%, transparent);
+  padding: 20px;
+}
+
+.mthumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 20px 18px;
+}
+
+.mthumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  padding: 4px;
+  border: 1.5px solid color-mix(in srgb, var(--keyInk) 15%, transparent);
+  background: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.mthumb.on {
+  border-color: var(--esp);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tip) 45%, transparent);
+}
+
+.mthumb img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
 .mimg img {
@@ -960,7 +1000,7 @@ body.past #qb.has {
     grid-template-columns: 1fr;
   }
 
-  .mimg {
+  .mimg-wrap {
     border-right: 0;
     border-bottom: 1px solid color-mix(in srgb, var(--keyInk) 8%, transparent);
   }

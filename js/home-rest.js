@@ -136,9 +136,21 @@ async function initHomeRest() {
       ? p.specs.map(([k, v]) => `<tr><td>${escapeHtml(k)}</td><td>${escapeHtml(v || 'On request')}</td></tr>`).join('')
       : '<tr><td>Specifications</td><td>Specs on request</td></tr>';
 
+    const gallery = p.gallery?.length ? p.gallery : (p.image ? [p.image] : []);
+    const thumbsHtml = gallery.length > 1
+      ? `<div class="mthumbs">${gallery.map((src, i) => `
+          <button type="button" class="mthumb ${i === 0 ? 'on' : ''}" data-thumb="${escapeHtml(src)}" aria-label="View image ${i + 1}">
+            <img src="${escapeHtml(src)}" alt="" referrerpolicy="no-referrer" data-fallback="1">
+          </button>
+        `).join('')}</div>`
+      : '';
+
     const inQuote = quoteStore.has(p.id);
     mboxEl.innerHTML = `
-      <div class="mimg" id="mi">${imgTag(p)}</div>
+      <div class="mimg-wrap">
+        <div class="mimg" id="mi">${imgTag(p)}</div>
+        ${thumbsHtml}
+      </div>
       <div class="minfo">
         <div class="ccat">${escapeHtml(catMap.get(p.categoryId)?.name || p.categoryId)}</div>
         <h3 id="mdTitle">${escapeHtml(p.name)}</h3>
@@ -170,6 +182,16 @@ async function initHomeRest() {
     mdEl.addEventListener('click', e => {
       if (e.target === mdEl) {
         closeModal();
+        return;
+      }
+      const thumb = e.target.closest('.mthumb');
+      if (thumb) {
+        const mi = document.getElementById('mi');
+        const p = prodMap.get(currentModalId);
+        if (mi && p) {
+          mi.innerHTML = `<img src="${escapeHtml(thumb.dataset.thumb)}" alt="${escapeHtml(p.name)}" referrerpolicy="no-referrer" data-fallback="1">`;
+          mboxEl.querySelectorAll('.mthumb').forEach(t => t.classList.toggle('on', t === thumb));
+        }
         return;
       }
       const addBtn = e.target.closest('[data-add]');
