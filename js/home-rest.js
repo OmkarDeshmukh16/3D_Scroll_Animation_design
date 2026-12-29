@@ -1,6 +1,7 @@
 // Below-the-hero Homepage Featured Selection (6 curated products + detail modal + shared quote sync)
 import { loadCatalog, escapeHtml, formatPriceHtml } from './catalog-data.js';
 import { createQuoteStore } from './quote.js';
+import { mountReviewsMarquee } from './reviews-data.js';
 
 const QUOTE_KEY = 'aarush_quote_ids_v1';
 const FEATURED_IDS = [1, 3, 6, 14, 18, 26];
@@ -249,6 +250,7 @@ async function initHomeRest() {
   window.addEventListener('resize', updatePastState, { passive: true });
   updatePastState();
 
+  mountReviewsMarquee(document.getElementById('reviewsTrack'));
   renderGrid();
   observeReveals();
 }

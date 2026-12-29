@@ -814,33 +814,325 @@ body.past .site-header {
   margin-bottom: 22px;
 }
 
-/* Footer */
-#rest footer {
+/* Multi-column Studio Footer */
+#rest footer.site-footer {
   margin-top: 84px;
-  padding: 34px 0 54px;
-  border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
-  color: var(--sub);
-  font-size: 13px;
+  padding: 56px 0 34px;
+  background: color-mix(in srgb, #fff 84%, var(--disc));
+  border-top: 1px solid color-mix(in srgb, var(--keyInk) 12%, transparent);
+  color: color-mix(in srgb, var(--keyInk) 74%, transparent);
+  font-size: 13.5px;
   font-weight: 600;
 }
 
-#rest footer .wrap {
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr 0.95fr 1.25fr;
+  gap: 32px;
+  padding-bottom: 34px;
+  border-bottom: 1px solid color-mix(in srgb, var(--keyInk) 10%, transparent);
+}
+
+.footer-brand .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--keyInk);
+  margin-bottom: 12px;
+}
+
+.footer-brand .brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--esp);
+  display: grid;
+  place-items: center;
+}
+
+.footer-brand b.logo {
+  font-family: 'SG', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--keyInk);
+}
+
+.footer-brand b.logo i {
+  font-style: normal;
+  color: var(--burnt);
+}
+
+#rest p.footer-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--keyInk) 72%, transparent);
+  margin-bottom: 14px;
+}
+
+.footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.footer-badges span {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: var(--disc);
+  color: var(--keyInk);
+  border: 1px solid color-mix(in srgb, var(--keyInk) 10%, transparent);
+}
+
+.footer-col h4 {
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--burnt);
+  margin-bottom: 14px;
+}
+
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+#rest footer.site-footer .footer-col a {
+  color: var(--keyInk);
+  text-decoration: none;
+  font-weight: 700;
+  margin-right: 0;
+}
+
+#rest footer.site-footer .footer-col a:hover {
+  color: var(--burnt);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#rest p.footer-addr {
+  font-size: 13px;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--keyInk) 76%, transparent);
+  margin-bottom: 10px;
+}
+
+#rest footer.site-footer a.footer-phone {
+  display: inline-block;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--esp);
+  text-decoration: none;
+  margin-bottom: 4px;
+}
+
+.footer-mgr {
+  display: block;
+  font-size: 12px;
+  color: color-mix(in srgb, var(--keyInk) 66%, transparent);
+  margin-bottom: 8px;
+}
+
+#rest footer.site-footer a.footer-dir {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--burnt);
+  text-decoration: none;
+}
+
+.footer-bottom {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
+  padding-top: 20px;
+  font-size: 12.5px;
+  color: color-mix(in srgb, var(--keyInk) 65%, transparent);
 }
 
-#rest footer a {
-  color: var(--ink);
-  text-decoration: none;
-  margin-right: 16px;
+/* Right-to-Left Moving Customer Reviews Strip & Cards */
+.reviews-blk {
+  padding-top: 40px;
+  padding-bottom: 24px;
+}
+
+.reviews-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.reviews-head-row .sec-head {
+  margin-bottom: 0;
+}
+
+.rev-marquee {
+  overflow: hidden;
+  width: 100%;
+  padding: 10px 0 18px;
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+.rev-track {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  animation: reviewsRtl 42s linear infinite;
+}
+
+.rev-marquee:hover .rev-track,
+.rev-marquee:focus-within .rev-track {
+  animation-play-state: paused;
+}
+
+@keyframes reviewsRtl {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.rev-card {
+  width: 340px;
+  flex-shrink: 0;
+  padding: 22px;
+  border-radius: 24px;
+  background: color-mix(in srgb, #fff 90%, var(--disc));
+  border: 1px solid color-mix(in srgb, var(--keyInk) 10%, transparent);
+  box-shadow: 0 14px 32px color-mix(in srgb, var(--sh) 11%, transparent);
+  color: var(--keyInk);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rev-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rev-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--esp);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.rev-author h3 {
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--keyInk);
+  margin: 0 0 2px;
+}
+
+.rev-loc {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--keyInk) 66%, transparent);
+}
+
+.rev-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rev-stars {
+  color: #D97706;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+
+.rev-date {
+  font-size: 11.5px;
   font-weight: 700;
+  color: color-mix(in srgb, var(--keyInk) 60%, transparent);
 }
 
-#rest footer a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.rev-product {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--disc);
+  border: 1px solid color-mix(in srgb, var(--keyInk) 8%, transparent);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.rev-prod-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--burnt);
+}
+
+.rev-product strong {
+  color: var(--keyInk);
+  font-weight: 800;
+}
+
+.rev-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rev-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--esp);
+  color: var(--pale);
+}
+
+@media (max-width: 960px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rev-card {
+    width: 295px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rev-marquee {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .rev-track {
+    animation: none;
+  }
+
+  .rev-card[aria-hidden="true"] {
+    display: none;
+  }
 }
 
 /* Floating Quote Basket Pill & Toast */
@@ -989,8 +1281,8 @@ body.past #qb.has {
   }
 
   .topnav a {
-    padding: 7px 11px;
-    font-size: 12.5px;
+    padding: 6px 8px;
+    font-size: 11.5px;
     white-space: nowrap;
   }
 

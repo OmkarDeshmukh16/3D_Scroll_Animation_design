@@ -439,7 +439,7 @@ async function boot() {
     const probe = document.createElement('div');
     probe.style.cssText =
       'position:fixed;left:-9999px;top:-9999px;visibility:hidden;font-family:"SG",system-ui,sans-serif;font-size:100px;font-weight:900;letter-spacing:-0.05em;line-height:1;white-space:nowrap;display:flex;';
-    probe.innerHTML = `<span>${escapeHtml(words[0])}</span><span style="display:inline-block;width:1.1em"></span><span>${escapeHtml(words[1])}</span>`;
+    probe.innerHTML = `<span>${escapeHtml(words[0])}</span><span style="display:inline-block;width:0.26em"></span><span>${escapeHtml(words[1])}</span>`;
     document.body.appendChild(probe);
     const emW = probe.getBoundingClientRect().width / 100;
     probe.remove();
