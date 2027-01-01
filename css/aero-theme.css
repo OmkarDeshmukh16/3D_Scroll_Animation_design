@@ -1121,7 +1121,88 @@ footer.site-footer a.footer-dir {
 }
 
 .stage-slot {
-  background: radial-gradient(circle at 50% 58%, #FFFBF7 0%, #FBCDAA 72%, #EC8961 100%);
+  display: grid;
+  place-items: center;
+  cursor: default;
+  background: radial-gradient(circle at 50% 54%, #FFFBF7 0%, #FBCDAA 72%, #EC8961 100%);
+}
+
+.stage-slot:active {
+  cursor: default;
+}
+
+.stage-photo-wrap {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 26px;
+}
+
+.stage-photo {
+  max-width: 78%;
+  max-height: 270px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 24px rgba(120, 40, 14, 0.25));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stage-thumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: rgba(255, 255, 255, 0.72);
+  border-top: 1px solid rgba(42, 26, 20, 0.08);
+}
+
+.stage-thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.stage-thumb {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: var(--disc);
+  padding: 5px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 10px rgba(120, 40, 14, 0.12);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.stage-thumb:hover {
+  transform: translateY(-2px);
+}
+
+.stage-thumb.on {
+  border-color: var(--esp);
+  box-shadow: 0 0 0 2px rgba(255, 138, 60, 0.45);
+}
+
+.stage-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pallet-hud {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(42, 26, 20, 0.14);
+  color: var(--ink);
+}
+
+.pallet-text {
+  font-family: 'SG', system-ui, sans-serif;
+  color: var(--ink);
 }
 
 .level-hud {
@@ -1352,6 +1433,23 @@ footer.site-footer a.footer-dir {
 .consent-note,
 .char-count {
   color: var(--sub);
+}
+
+@media (max-width: 960px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .left-col,
+  .stage-card,
+  .form-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .stage-photo {
+    max-height: 210px;
+  }
 }
 
 @media (max-width: 860px) {

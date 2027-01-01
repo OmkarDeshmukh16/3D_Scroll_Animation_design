@@ -43,9 +43,6 @@
 </head>
 
 <body>
-  <canvas id="bg" aria-hidden="true"></canvas>
-  <canvas id="c" aria-hidden="true"></canvas>
-
   <header class="solid-hdr">
     <a class="brand" href="./index.html">
       <span class="brand-mark" aria-hidden="true">
@@ -70,22 +67,24 @@
 
   <main class="page-shell">
     <div class="wrap">
-      <div id="webglFallback" role="status">
-        <strong>3D preview unavailable in this browser.</strong> The enquiry form below works normally without 3D.
-      </div>
-
       <div class="contact-grid">
-        <!-- LEFT: Live 3D Stage + Process + Company Details -->
+        <!-- LEFT: Range Photo Preview Stage + Process + Company Details -->
         <div class="left-col">
-          <section class="stage-card" aria-label="Interactive 3D product preview">
+          <section class="stage-card" aria-label="Product range photo preview">
             <div class="stage-top">
               <div class="stage-model-tag">
                 <span class="dot" aria-hidden="true"></span>
-                <span id="stageModelName">Levelling Foot · Interactive 3D</span>
+                <span id="stageModelName">06 · Adjustable Leg Leveler</span>
               </div>
-              <button type="button" class="mini-pill" id="stageResetBtn">Reset 3D</button>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="mini-pill" id="stagePrevBtn" aria-label="Previous range photo">←</button>
+                <button type="button" class="mini-pill" id="stageNextBtn" aria-label="Next range photo">→</button>
+              </div>
             </div>
-            <div class="stage-slot" id="contactStageSlot" aria-label="Drag to rotate 3D model">
+            <div class="stage-slot" id="contactStageSlot">
+              <div class="stage-photo-wrap">
+                <img class="stage-photo" id="stagePhoto" src="./images/range/06-adjustable-leg-leveler.webp" alt="Adjustable Leg Leveler">
+              </div>
               <div class="pallet-hud" id="palletHud" hidden aria-live="polite">
                 <div class="pallet-blocks" id="palletBlocks" aria-hidden="true"></div>
                 <div class="pallet-text">
@@ -93,16 +92,11 @@
                   <span>Enquiry quantity</span>
                 </div>
               </div>
-              <div class="level-hud" id="levelHud" aria-live="polite">
-                <div class="level-tube" aria-hidden="true">
-                  <div class="level-bubble" id="levelBubble"></div>
-                </div>
-                <span id="levelTxt">Drag to inspect</span>
-              </div>
             </div>
+            <div class="stage-thumbs" id="stageThumbs" aria-label="Select range photo"></div>
             <div class="stage-foot">
-              <span>Model swaps with your product selection</span>
-              <span id="stageStatusTxt">Active</span>
+              <span>Photo swaps with your product selection</span>
+              <span id="stageStatusTxt">06 / 12</span>
             </div>
           </section>
 
@@ -145,7 +139,7 @@
             <div class="actions">
               <a class="btn btn-ghost" href="https://maps.google.com?q=18.49318000,73.92938000" target="_blank"
                 rel="noopener">Get Directions →</a>
-              <a class="btn btn-ghost" href="./products.html">Browse The Range</a>
+              <a class="btn btn-ghost" href="./all-products.html">Browse All Products</a>
             </div>
           </section>
         </div>
@@ -372,18 +366,12 @@
 
   <script type="module">
     import { loadCatalog } from './js/catalog-data.js';
-    import { createWebGLEngine } from './js/webgl-engine.js';
     import { initContactStage } from './js/contact-stage.js';
     import { initContactForm } from './js/contact.js';
 
     async function boot() {
       const catalog = await loadCatalog({ skipSEO: true });
-      await new Promise(r => requestAnimationFrame(() => r()));
-      const engine = createWebGLEngine(
-        document.getElementById('c'),
-        document.getElementById('bg')
-      );
-      const stageCtrl = initContactStage({ engine });
+      const stageCtrl = await initContactStage();
       initContactForm({ catalog, stageCtrl });
     }
 

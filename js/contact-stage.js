@@ -1,306 +1,187 @@
-// Live 3D Stage for Contact / Enquiry page
-// Reuses shared WebGL engine (js/webgl-engine.js) clipped to #contactStageSlot via gl.viewport/gl.scissor.
+// Interactive Product Image Stage for Contact / Enquiry page
+// Uses local transparent cutout photos from ./images/range/ mapped via ./data/range.json
 
-const MODEL_PRESETS = {
-  0: { label: 'Levelling Foot (Rubber Base)', yaw: 0.45, pitch: 0.28, dist: 13.0, bg: 0 },
-  1: { label: 'Stainless Levelling Foot', yaw: 1.05, pitch: 0.34, dist: 12.6, bg: 2 },
-  2: { label: 'Anchor Stud (Nut & Washer)', yaw: 0.65, pitch: 0.24, dist: 15.2, bg: 3 },
-  3: { label: 'Leveling Pad / Mount', yaw: 0.55, pitch: 0.44, dist: 11.4, bg: 1 }
+const FALLBACK_CUTOUTS = [
+  { num: '01', productId: 2, name: 'Stainless Steel Leveling Feet', model: 1, image: 'images/range/01-stainless-steel-leveling-feet.webp', thumb: 'images/range/01-stainless-steel-leveling-feet-thumb.webp' },
+  { num: '02', productId: 1, name: 'Metal Leveling Feet', model: 0, image: 'images/range/02-metal-leveling-feet.webp', thumb: 'images/range/02-metal-leveling-feet-thumb.webp' },
+  { num: '03', productId: 12, name: 'Nylon Leveling Pad', model: 3, image: 'images/range/03-nylon-leveling-pad.webp', thumb: 'images/range/03-nylon-leveling-pad-thumb.webp' },
+  { num: '04', productId: 0, name: 'Adjustable Levelling Feet', model: 0, image: 'images/range/04-adjustable-levelling-feet.webp', thumb: 'images/range/04-adjustable-levelling-feet-thumb.webp' },
+  { num: '05', productId: 4, name: 'Swivel Stud Leveling Feet (Zinc Plated)', model: 0, image: 'images/range/05-swivel-stud-leveling-feet-zinc-plated.webp', thumb: 'images/range/05-swivel-stud-leveling-feet-zinc-plated-thumb.webp' },
+  { num: '06', productId: 13, name: 'Adjustable Leg Leveler', model: 1, image: 'images/range/06-adjustable-leg-leveler.webp', thumb: 'images/range/06-adjustable-leg-leveler-thumb.webp', isStart: true },
+  { num: '07', productId: 6, name: 'Polished Leveling Pad', model: 3, image: 'images/range/07-polished-leveling-pad.webp', thumb: 'images/range/07-polished-leveling-pad-thumb.webp' },
+  { num: '08', productId: 8, name: 'Nickel Plated Leveling Pad', model: 3, image: 'images/range/08-nickel-plated-leveling-pad.webp', thumb: 'images/range/08-nickel-plated-leveling-pad-thumb.webp' },
+  { num: '09', productId: 17, name: 'Chemical Anchor Studs With Nut & Washer', model: 2, image: 'images/range/09-chemical-anchor-studs-with-nut-washer.webp', thumb: 'images/range/09-chemical-anchor-studs-with-nut-washer-thumb.webp' },
+  { num: '10', productId: 18, name: 'Carbon Steel Stud Anchor', model: 2, image: 'images/range/10-carbon-steel-stud-anchor.webp', thumb: 'images/range/10-carbon-steel-stud-anchor-thumb.webp' },
+  { num: '11', productId: 20, name: 'Industrial Polyamide Levelling Pad', model: 3, image: 'images/range/11-industrial-polyamide-levelling-pad.webp', thumb: 'images/range/11-industrial-polyamide-levelling-pad-thumb.webp' },
+  { num: '12', productId: 3, name: 'Swivel Stud Leveling Feet (Polished)', model: 0, image: 'images/range/12-swivel-stud-leveling-feet-polished.webp', thumb: 'images/range/12-swivel-stud-leveling-feet-polished-thumb.webp' }
+];
+
+const MODEL_DEFAULT_INDEX = {
+  0: 3, // 04 Adjustable Levelling Feet (Rubber/Black)
+  1: 5, // 06 Adjustable Leg Leveler
+  2: 8, // 09 Chemical Anchor Studs
+  3: 6  // 07 Polished Leveling Pad
 };
 
-export function initContactStage({ engine }) {
+export async function initContactStage() {
   const slot = document.getElementById('contactStageSlot');
-  const stageCanvas = document.getElementById('c');
+  const photoImg = document.getElementById('stagePhoto');
   const modelNameEl = document.getElementById('stageModelName');
-  const resetBtn = document.getElementById('stageResetBtn');
   const statusEl = document.getElementById('stageStatusTxt');
+  const prevBtn = document.getElementById('stagePrevBtn');
+  const nextBtn = document.getElementById('stageNextBtn');
+  const thumbsWrap = document.getElementById('stageThumbs');
   const palletHud = document.getElementById('palletHud');
   const palletBlocks = document.getElementById('palletBlocks');
   const palletCount = document.getElementById('palletCount');
-  const levelHud = document.getElementById('levelHud');
-  const levelBubble = document.getElementById('levelBubble');
-  const levelTxt = document.getElementById('levelTxt');
 
-  if (!slot || !stageCanvas) return null;
+  if (!slot || !photoImg) return null;
 
-  if (engine.webglFailed) {
-    document.body.classList.add('no-webgl');
-    if (statusEl) statusEl.textContent = 'Unavailable';
-    return {
-      setProduct: () => {},
-      setQuantityTotal: () => {},
-      playSubmitConfirmation: async () => {},
-      setPausedForSuccess: () => {}
-    };
+  let items = FALLBACK_CUTOUTS;
+  try {
+    const res = await fetch('./data/range.json');
+    if (res.ok) {
+      const json = await res.json();
+      if (Array.isArray(json.items) && json.items.length) {
+        items = json.items;
+      }
+    }
+  } catch {
+    // Keep FALLBACK_CUTOUTS
   }
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let isReduced = reducedMotion.matches;
-  reducedMotion.addEventListener('change', e => {
-    isReduced = e.matches;
-    requestFrame();
-  });
+  reducedMotion.addEventListener('change', e => { isReduced = e.matches; });
 
-  let activeModel = 0;
-  let targetYaw = MODEL_PRESETS[0].yaw;
-  let targetPitch = MODEL_PRESETS[0].pitch;
-  let targetDist = MODEL_PRESETS[0].dist;
-  let targetBg = MODEL_PRESETS[0].bg;
+  const startIdx = Math.max(0, items.findIndex(it => it.isStart));
+  let curIdx = startIdx;
+  let paused = false;
 
-  let curYaw = targetYaw;
-  let curPitch = targetPitch;
-  let curDist = targetDist;
-  let curBg = targetBg;
-
-  let orbitYaw = 0;
-  let orbitPitch = 0;
-  let targetOrbitYaw = 0;
-  let targetOrbitPitch = 0;
-  let dragging = false;
-  let lastX = 0;
-  let lastY = 0;
-
-  let inView = true;
-  let pausedForSuccess = false;
-  let confirmingLevel = false;
-  let rafId = null;
-
-  function updateLevelHUD(settled = false) {
-    if (!levelHud || !levelBubble || !levelTxt) return;
-    if (confirmingLevel || settled) {
-      levelBubble.style.setProperty('--tilt', '0px');
-      levelHud.classList.add('centered');
-      levelTxt.textContent = '0.0° LEVEL';
-      return;
-    }
-    const tiltPx = Math.max(-14, Math.min(14, orbitYaw * 9 + orbitPitch * 12));
-    levelBubble.style.setProperty('--tilt', `${tiltPx.toFixed(1)}px`);
-    const isNearLevel = Math.abs(tiltPx) < 1.2;
-    levelHud.classList.toggle('centered', isNearLevel);
-    levelTxt.textContent = Math.abs(orbitYaw) > 0.05 || Math.abs(orbitPitch) > 0.05
-      ? 'Orbiting · Reset 3D'
-      : 'Drag to inspect';
-  }
-
-  // Drag-to-orbit on #contactStageSlot
-  slot.addEventListener('pointerdown', e => {
-    if (pausedForSuccess) return;
-    dragging = true;
-    lastX = e.clientX;
-    lastY = e.clientY;
-    document.body.classList.add('dragging');
-    slot.setPointerCapture(e.pointerId);
-    requestFrame();
-  });
-
-  slot.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    const dx = e.clientX - lastX;
-    const dy = e.clientY - lastY;
-    lastX = e.clientX;
-    lastY = e.clientY;
-    targetOrbitYaw -= dx * 0.01;
-    targetOrbitPitch = Math.max(-0.45, Math.min(0.85, targetOrbitPitch + dy * 0.007));
-    updateLevelHUD();
-    if (isReduced) renderOnce();
-  });
-
-  const endDrag = () => {
-    if (!dragging) return;
-    dragging = false;
-    document.body.classList.remove('dragging');
-  };
-  slot.addEventListener('pointerup', endDrag);
-  slot.addEventListener('pointercancel', endDrag);
-
-  resetBtn?.addEventListener('click', () => {
-    targetOrbitYaw = 0;
-    targetOrbitPitch = 0;
-    confirmingLevel = false;
-    updateLevelHUD();
-    requestFrame();
-  });
-
-  // Pause & clear when off-screen or paused for success
-  const io = new IntersectionObserver(entries => {
-    inView = Boolean(entries[0]?.isIntersecting);
-    if (statusEl) statusEl.textContent = pausedForSuccess ? 'Paused' : (inView ? 'Active' : 'Off-screen');
-    if (!inView) {
-      engine.clearStage?.();
-      return;
-    }
-    if (!pausedForSuccess) requestFrame();
-  }, { threshold: 0.02 });
-  io.observe(slot);
-
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && inView && !pausedForSuccess) requestFrame();
-  });
-
-  window.addEventListener('scroll', () => {
-    if (pausedForSuccess) {
-      engine.clearStage?.();
-      return;
-    }
-    if (inView && isReduced) renderOnce();
-  }, { passive: true });
-
-  window.addEventListener('resize', () => {
-    engine.resize(1);
-    if (inView && !pausedForSuccess) renderOnce();
-  });
-
-  function renderOnce() {
-    if (pausedForSuccess || document.hidden || !inView) return;
-
-    const rect = slot.getBoundingClientRect();
-    if (rect.width < 8 || rect.height < 8) return;
-
-    const headerHeight = 68;
-    const clipRect = {
-      left: Math.max(0, rect.left),
-      right: Math.min(window.innerWidth, rect.right),
-      top: Math.max(headerHeight, rect.top),
-      bottom: Math.min(window.innerHeight, rect.bottom)
-    };
-    if (clipRect.bottom <= clipRect.top || clipRect.right <= clipRect.left) {
-      engine.clearStage?.();
-      return;
-    }
-
-    const tNow = isReduced ? 0 : performance.now() / 1000;
-    const sway = (isReduced || confirmingLevel) ? 0 : Math.sin(tNow * 0.65) * 0.1;
-
-    engine.renderBg(0, 0, curBg, tNow);
-    engine.renderStage({
-      model: activeModel,
-      yaw: curYaw + orbitYaw + sway,
-      pitch: Math.max(-0.35, Math.min(1.1, curPitch + orbitPitch)),
-      dist: curDist,
-      aa: dragging ? 1 : 2,
-      ex: 0,
-      offX: 0,
-      offY: 0.04,
-      time: tNow,
-      viewport: {
-        x: rect.left,
-        y: rect.top,
-        w: rect.width,
-        h: rect.height
-      },
-      clipRect
+  // Build clickable range thumbnail rail
+  let thumbButtons = [];
+  if (thumbsWrap) {
+    thumbsWrap.innerHTML = items.map((it, idx) => `
+      <button type="button" class="stage-thumb ${idx === curIdx ? 'on' : ''}" data-idx="${idx}"
+        aria-label="${it.num} ${it.name}" aria-pressed="${idx === curIdx}">
+        <img src="./${it.thumb}" alt="" loading="lazy">
+      </button>
+    `).join('');
+    thumbButtons = [...thumbsWrap.querySelectorAll('.stage-thumb')];
+    thumbsWrap.addEventListener('click', e => {
+      const btn = e.target.closest('.stage-thumb');
+      if (!btn || paused) return;
+      showIndex(Number(btn.dataset.idx));
     });
   }
 
-  function loop() {
-    rafId = null;
-    if (document.hidden || pausedForSuccess || !inView) return;
+  function showIndex(idx, customLabel = null) {
+    const safeIdx = ((idx % items.length) + items.length) % items.length;
+    const item = items[safeIdx];
+    const changed = safeIdx !== curIdx;
+    curIdx = safeIdx;
 
-    if (isReduced) {
-      curYaw = targetYaw;
-      curPitch = targetPitch;
-      curDist = targetDist;
-      curBg = targetBg;
-      orbitYaw = targetOrbitYaw;
-      orbitPitch = targetOrbitPitch;
-      if (engine.getScale() !== 1) engine.resize(1);
-      renderOnce();
-      return;
+    if (modelNameEl) {
+      modelNameEl.textContent = customLabel || `${item.num} · ${item.name}`;
+    }
+    if (statusEl) {
+      statusEl.textContent = `${item.num} / ${String(items.length).padStart(2, '0')}`;
     }
 
-    curYaw += (targetYaw - curYaw) * 0.14;
-    curPitch += (targetPitch - curPitch) * 0.14;
-    curDist += (targetDist - curDist) * 0.14;
-    curBg += (targetBg - curBg) * 0.12;
-    orbitYaw += (targetOrbitYaw - orbitYaw) * 0.16;
-    orbitPitch += (targetOrbitPitch - orbitPitch) * 0.16;
+    thumbButtons.forEach((b, j) => {
+      const on = j === curIdx;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
 
-    const moving = dragging || Math.abs(targetOrbitYaw - orbitYaw) > 0.005 || Math.abs(targetYaw - curYaw) > 0.005;
-    const desiredScale = moving ? 0.74 : 1.0;
-    if (Math.abs(engine.getScale() - desiredScale) > 0.05) {
-      engine.resize(desiredScale);
+    const targetSrc = `./${item.image}`;
+    if (photoImg.getAttribute('src') !== targetSrc) {
+      photoImg.setAttribute('src', targetSrc);
+      photoImg.setAttribute('alt', customLabel || item.name);
+      if (changed && !isReduced && photoImg.animate) {
+        photoImg.animate(
+          [
+            { opacity: 0.2, transform: 'scale(0.92) translateY(8px)' },
+            { opacity: 1, transform: 'scale(1) translateY(0)' }
+          ],
+          { duration: 360, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        );
+      }
     }
-
-    renderOnce();
-    rafId = requestAnimationFrame(loop);
   }
 
-  function requestFrame() {
-    if (rafId || document.hidden || pausedForSuccess || !inView) return;
-    if (isReduced) {
-      renderOnce();
-      return;
-    }
-    rafId = requestAnimationFrame(loop);
+  // Subtle hover tilt on desktop fine pointers
+  if (window.matchMedia('(pointer: fine)').matches) {
+    slot.addEventListener('pointermove', e => {
+      if (isReduced || paused || e.pointerType === 'touch') return;
+      const r = slot.getBoundingClientRect();
+      const dx = (e.clientX - r.left) / r.width - 0.5;
+      const dy = (e.clientY - r.top) / r.height - 0.5;
+      photoImg.style.transform = `translate3d(${(dx * 10).toFixed(1)}px, ${(dy * 8).toFixed(1)}px, 0) scale(1.03)`;
+    });
+    slot.addEventListener('pointerleave', () => {
+      photoImg.style.transform = '';
+    });
   }
 
-  engine.resize(1);
-  updateLevelHUD();
-  requestFrame();
+  prevBtn?.addEventListener('click', () => {
+    if (!paused) showIndex(curIdx - 1);
+  });
+  nextBtn?.addEventListener('click', () => {
+    if (!paused) showIndex(curIdx + 1);
+  });
+
+  showIndex(startIdx);
 
   return {
-    setProduct(product) {
-      confirmingLevel = false;
-      const m = product ? product.model : 0;
-      const preset = MODEL_PRESETS[m] || MODEL_PRESETS[0];
-      activeModel = m;
-      targetYaw = preset.yaw;
-      targetPitch = preset.pitch;
-      targetDist = preset.dist;
-      targetBg = preset.bg;
-      if (modelNameEl) {
-        modelNameEl.textContent = product
-          ? `${product.name} · 3D Preview`
-          : 'Levelling Foot · Interactive 3D';
+    setProduct(prod) {
+      if (!prod) {
+        showIndex(startIdx);
+        return;
       }
-      updateLevelHUD();
-      requestFrame();
+      const exactIdx = items.findIndex(it => Number(it.productId) === Number(prod.id));
+      if (exactIdx !== -1) {
+        showIndex(exactIdx, prod.name);
+        return;
+      }
+      const fallbackIdx = MODEL_DEFAULT_INDEX[Number(prod.model) || 0] ?? startIdx;
+      showIndex(fallbackIdx, prod.name);
     },
 
-    setQuantityTotal(totalQty) {
+    setQuantityTotal(qty) {
       if (!palletHud || !palletBlocks || !palletCount) return;
-      if (!totalQty || totalQty <= 0) {
+      const n = Math.max(0, Math.round(Number(qty) || 0));
+      if (n <= 0) {
         palletHud.hidden = true;
         palletBlocks.innerHTML = '';
         return;
       }
       palletHud.hidden = false;
-      palletCount.textContent = `${totalQty} pcs`;
-      const blockCount = totalQty <= 12 ? totalQty : 12;
-      palletBlocks.innerHTML = Array.from({ length: blockCount }, (_, i) =>
-        `<span class="pallet-block" style="animation-delay:${i * 22}ms"></span>`
-      ).join('');
+      palletCount.textContent = `${n} pc${n === 1 ? '' : 's'}`;
+      const blockCount = Math.min(24, Math.max(1, n <= 12 ? n : Math.ceil(n / 10)));
+      palletBlocks.innerHTML = Array.from({ length: blockCount }, () => '<span class="pallet-block"></span>').join('');
     },
 
     async playSubmitConfirmation() {
-      confirmingLevel = true;
-      targetOrbitYaw = 0;
-      targetOrbitPitch = 0;
-      targetYaw = 0;
-      targetPitch = 0.16;
-      updateLevelHUD(true);
-      if (isReduced) {
-        renderOnce();
-        return;
+      if (statusEl) statusEl.textContent = 'Sent ✓';
+      if (!isReduced && photoImg.animate) {
+        await photoImg.animate(
+          [
+            { transform: 'scale(1)' },
+            { transform: 'scale(1.05)' },
+            { transform: 'scale(1)' }
+          ],
+          { duration: 380, easing: 'ease-out' }
+        ).finished.catch(() => {});
       }
-      requestFrame();
-      await new Promise(r => setTimeout(r, 720));
     },
 
-    setPausedForSuccess(paused) {
-      pausedForSuccess = paused;
+    setPausedForSuccess(nextPaused) {
+      paused = Boolean(nextPaused);
       slot.classList.toggle('paused-overlay', paused);
-      if (statusEl) statusEl.textContent = paused ? 'Paused' : (inView ? 'Active' : 'Off-screen');
-      if (paused) {
-        if (rafId) {
-          cancelAnimationFrame(rafId);
-          rafId = null;
-        }
-      } else {
-        confirmingLevel = false;
-        updateLevelHUD();
-        engine.resize(1);
-        requestFrame();
+      if (statusEl && !paused) {
+        const cur = items[curIdx];
+        statusEl.textContent = `${cur.num} / ${String(items.length).padStart(2, '0')}`;
       }
     }
   };
