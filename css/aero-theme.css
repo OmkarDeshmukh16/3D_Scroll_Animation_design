@@ -66,22 +66,24 @@ header.solid-hdr {
   color: var(--ink);
 }
 
-.brand-mark {
-  background: var(--esp);
-  border-color: var(--esp);
-  box-shadow: 0 4px 12px rgba(120, 40, 14, 0.18);
+.brand-logo {
+  display: block;
+  height: 36px;
+  width: auto;
+  border-radius: 7px;
+  background: #fff;
+  padding: 2px;
+  border: 1px solid rgba(42, 26, 20, 0.12);
+  box-shadow: 0 3px 10px rgba(120, 40, 14, 0.12);
 }
 
-b.logo {
+.brand-ent {
   font-family: 'SG', system-ui, sans-serif;
+  font-size: 13px;
   font-weight: 900;
-  font-size: 16px;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--ink);
-}
-
-b.logo i {
-  color: var(--burnt);
 }
 
 .topnav a {
@@ -1462,6 +1464,14 @@ footer.site-footer a.footer-dir {
 
   .header-right {
     display: contents;
+  }
+
+  .brand-logo {
+    height: 30px;
+  }
+
+  .brand-ent {
+    font-size: 11.5px;
   }
 
   header .brand {

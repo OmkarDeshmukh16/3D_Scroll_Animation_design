@@ -343,11 +343,19 @@ svg.hx {
 }
 
 .brand-word {
-  font-size: calc(38 * var(--u));
-  font-weight: 900;
-  letter-spacing: -0.005em;
-  line-height: 1;
-  color: var(--pale);
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.hero-brand-logo {
+  display: block;
+  height: calc(44 * var(--u));
+  width: auto;
+  border-radius: calc(8 * var(--u));
+  background: #fff;
+  padding: calc(2 * var(--u));
+  box-shadow: 0 calc(4 * var(--u)) calc(14 * var(--u)) color-mix(in srgb, var(--sh) 18%, transparent);
 }
 
 .list {
@@ -1164,8 +1172,9 @@ svg.hx {
     align-items: flex-start;
   }
 
-  .brand-word {
-    font-size: calc(20 * var(--u));
+  .hero-brand-logo {
+    height: calc(36 * var(--u));
+    border-radius: calc(7 * var(--u));
   }
 
   .list {

@@ -42,27 +42,24 @@ body.past .site-header {
   color: var(--keyInk);
 }
 
-.site-header .brand-mark {
-  width: 36px;
+.brand-logo {
+  display: block;
   height: 36px;
-  border-radius: 11px;
-  background: var(--esp);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--sh) 16%, transparent);
+  width: auto;
+  border-radius: 7px;
+  background: #fff;
+  padding: 2px;
+  border: 1px solid color-mix(in srgb, var(--keyInk) 12%, transparent);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--sh) 12%, transparent);
 }
 
-.site-header b.logo {
+.brand-ent {
   font-family: 'SG', system-ui, sans-serif;
-  font-size: 16px;
+  font-size: 13px;
   font-weight: 900;
-  letter-spacing: -0.02em;
-}
-
-.site-header b.logo i {
-  font-style: normal;
-  color: var(--tip);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--keyInk);
 }
 
 .header-right {
@@ -1251,6 +1248,14 @@ body.past #qb.has {
 
   .site-header .header-right {
     display: contents;
+  }
+
+  .brand-logo {
+    height: 30px;
+  }
+
+  .brand-ent {
+    font-size: 11.5px;
   }
 
   .site-header .brand {
