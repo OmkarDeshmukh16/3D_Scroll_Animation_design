@@ -728,11 +728,125 @@ svg.hx {
 /* 7. Description */
 .desc {
   --x: 56;
-  --y: 750;
+  --y: 726;
   z-index: 4;
   max-width: calc(360 * var(--u));
-  font-size: calc(16.5 * var(--u));
-  line-height: 1.36;
+  font-size: calc(16 * var(--u));
+  line-height: 1.34;
+  color: var(--ink);
+}
+
+/* 8. Company Registration & Trust Seal Strip */
+.hero-trust-strip {
+  position: absolute;
+  left: calc(56 * var(--u));
+  right: calc(56 * var(--u));
+  bottom: calc(22 * var(--u));
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(22 * var(--u));
+  padding: calc(10 * var(--u)) 0;
+  background: transparent;
+  color: var(--ink);
+  user-select: text;
+}
+
+.trust-facts-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(10 * var(--u)) calc(20 * var(--u));
+  align-items: center;
+}
+
+.trust-fact {
+  display: flex;
+  align-items: center;
+  gap: calc(11 * var(--u));
+  min-width: 0;
+}
+
+.trust-ico {
+  width: calc(34 * var(--u));
+  height: calc(34 * var(--u));
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--ink) 32%, transparent);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.trust-ico svg {
+  width: 54%;
+  height: 54%;
+  display: block;
+}
+
+.trust-txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.trust-k {
+  font-size: calc(12.5 * var(--u));
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.trust-v {
+  font-size: calc(13.5 * var(--u));
+  font-weight: 600;
+  color: var(--sub);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trust-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: calc(13 * var(--u));
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.trust-read-more:hover {
+  transform: translateY(calc(-1.5 * var(--u)));
+}
+
+.trust-seal-box {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  padding-left: calc(20 * var(--u));
+  border-left: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  flex-shrink: 0;
+}
+
+.trust-seal-badge {
+  width: calc(54 * var(--u));
+  height: calc(58 * var(--u));
+  flex-shrink: 0;
+}
+
+.trust-seal-lbl {
+  font-size: calc(13 * var(--u));
+  font-weight: 800;
+  line-height: 1.25;
   color: var(--ink);
 }
 
@@ -1101,7 +1215,8 @@ svg.hx {
 .stage.pre .thumb,
 .stage.pre .arrow,
 .stage.pre .pill,
-.stage.pre .hero-nav-pill {
+.stage.pre .hero-nav-pill,
+.stage.pre .hero-trust-strip {
   opacity: 0;
 }
 
@@ -1287,6 +1402,62 @@ svg.hx {
   .desc {
     grid-row: 5;
     max-width: none;
+  }
+
+  .hero-trust-strip {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    grid-row: 6;
+    flex-direction: column;
+    align-items: stretch;
+    gap: calc(12 * var(--u));
+    padding: calc(10 * var(--u)) 0;
+    margin-top: calc(4 * var(--u));
+  }
+
+  .trust-facts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(10 * var(--u)) calc(12 * var(--u));
+  }
+
+  .trust-ico {
+    width: calc(30 * var(--u));
+    height: calc(30 * var(--u));
+  }
+
+  .trust-k {
+    font-size: calc(11.5 * var(--u));
+  }
+
+  .trust-v {
+    font-size: calc(12.5 * var(--u));
+  }
+
+  .trust-read-more {
+    font-size: calc(12.5 * var(--u));
+  }
+
+  .trust-seal-box {
+    padding-left: 0;
+    padding-top: calc(10 * var(--u));
+    border-left: 0;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+    justify-content: center;
+  }
+
+  .trust-seal-badge {
+    width: calc(44 * var(--u));
+    height: calc(48 * var(--u));
+  }
+
+  .trust-seal-lbl {
+    font-size: calc(12.5 * var(--u));
+  }
+
+  .hero-nav-pill {
+    grid-row: 7;
   }
 
   .ship {

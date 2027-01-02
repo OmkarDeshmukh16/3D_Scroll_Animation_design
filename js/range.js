@@ -370,6 +370,13 @@ async function boot() {
 
   function renderQuoteProgress(animateCount = false, prevCount = quoteIds.length) {
     const count = quoteIds.length;
+    if (!pfillEl || !plabelLightEl || !plabelDarkEl) {
+      if (quoteBadgeEl) {
+        quoteBadgeEl.textContent = String(count);
+        quoteBadgeEl.classList.toggle('has', count > 0);
+      }
+      return;
+    }
     const pct = Math.min(100, (count / 12) * 100);
     pfillEl.style.width = `${pct.toFixed(2)}%`;
     plabelLightEl.style.setProperty('--fill-pct', `${pct.toFixed(2)}%`);
@@ -393,24 +400,30 @@ async function boot() {
       plabelLightEl.innerHTML = html;
     }
 
-    if (count >= 1) {
-      shipStatusEl.innerHTML = `<a class="ship-link" href="./contact.html">Send enquiry</a>`;
-    } else {
-      shipStatusEl.textContent = 'shipped by road';
+    if (shipStatusEl) {
+      if (count >= 1) {
+        shipStatusEl.innerHTML = `<a class="ship-link" href="./contact.html">Send enquiry</a>`;
+      } else {
+        shipStatusEl.textContent = 'shipped by road';
+      }
     }
 
-    quoteBadgeEl.textContent = String(count);
-    quoteBadgeEl.classList.toggle('has', count > 0);
+    if (quoteBadgeEl) {
+      quoteBadgeEl.textContent = String(count);
+      quoteBadgeEl.classList.toggle('has', count > 0);
+    }
   }
 
   function updateQuoteButton(item) {
     const inList = quoteIds.includes(item.productId);
-    if (inList) {
-      quoteLabelEl.textContent = 'In quote list';
-      quotePriceEl.textContent = '';
-    } else {
-      quoteLabelEl.textContent = 'Add to quote';
-      quotePriceEl.textContent = item.price > 0 ? `~₹${item.price}` : 'Get quote';
+    if (quoteLabelEl && quotePriceEl) {
+      if (inList) {
+        quoteLabelEl.textContent = 'In quote list';
+        quotePriceEl.textContent = '';
+      } else {
+        quoteLabelEl.textContent = 'Add to quote';
+        quotePriceEl.textContent = item.price > 0 ? `~₹${item.price}` : 'Get quote';
+      }
     }
     if (specAddQuoteBtn) {
       specAddQuoteBtn.textContent = inList ? '✓ In quote list' : 'Add to quote';
@@ -797,12 +810,12 @@ async function boot() {
     lastFocusBeforeSpec?.focus();
   }
 
-  specBtn.addEventListener('click', openSpecSheet);
-  specCloseBtn.addEventListener('click', closeSpecSheet);
-  specBackdrop.addEventListener('click', e => {
+  specBtn?.addEventListener('click', openSpecSheet);
+  specCloseBtn?.addEventListener('click', closeSpecSheet);
+  specBackdrop?.addEventListener('click', e => {
     if (e.target === specBackdrop) closeSpecSheet();
   });
-  callLink.addEventListener('click', () => stopAutoplay());
+  callLink?.addEventListener('click', () => stopAutoplay());
 
   window.addEventListener('keydown', e => {
     if (!specBackdrop.hidden) {
@@ -839,14 +852,14 @@ async function boot() {
       e.preventDefault();
       stopAutoplay();
       go(cur + 1);
-    } else if (e.key === 'x' || e.key === 'X') {
+    } else if ((e.key === 'x' || e.key === 'X') && specBtn) {
       e.preventDefault();
       openSpecSheet();
-    } else if (e.key === 'y' || e.key === 'Y') {
+    } else if ((e.key === 'y' || e.key === 'Y') && callLink) {
       e.preventDefault();
       stopAutoplay();
       callLink.click();
-    } else if (e.key === 'b' || e.key === 'B') {
+    } else if ((e.key === 'b' || e.key === 'B') && quoteBtn) {
       e.preventDefault();
       triggerAddToQuote();
     }
@@ -944,8 +957,8 @@ async function boot() {
     }).catch(() => flyer.remove());
   }
 
-  quoteBtn.addEventListener('click', triggerAddToQuote);
-  specAddQuoteBtn.addEventListener('click', triggerAddToQuote);
+  quoteBtn?.addEventListener('click', triggerAddToQuote);
+  specAddQuoteBtn?.addEventListener('click', triggerAddToQuote);
 
   // Hover parallax + idle float (section 8 — single rAF loop, zero layout reads)
   const pxEls = [...document.querySelectorAll('.px')].map(el => ({
@@ -1114,10 +1127,7 @@ async function boot() {
   fadeUp(document.querySelector('.brand-word'), 720, 14);
   document.querySelectorAll('.head-row, .feat-row').forEach((row, k) => fadeUp(row, 800 + k * 90, 12));
   fadeUpPos(prodDescEl, 1000, 14, '');
-  fadeUpPos(document.querySelector('.ship'), 1080, 14, isMobile ? '' : 'translateX(-50%)');
-  fadeUpPos(specBtn, 1120, 10, '');
-  fadeUpPos(callLink, 1190, 10, isMobile ? '' : 'translateX(-50%)');
-  const lastActAnim = fadeUpPos(quoteBtn, 1260, 10, '');
+  const lastActAnim = fadeUp(document.querySelector('.hero-trust-strip'), 1080, 14);
 
   const popTargets = [prevBtn, ...thumbButtons, nextBtn];
   popTargets.forEach((el, k) => {
